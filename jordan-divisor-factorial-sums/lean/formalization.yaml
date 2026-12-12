@@ -1,0 +1,159 @@
+version: v0.4
+project:
+  name: The factorial sum of σ₂−J₂ is irrational
+  description: The factorial sum of the differences σ₂(n) − J₂(n) is irrational. For every
+    finite degree bound, the factorial sums of all divisor functions σₖ and positive-degree
+    Jordan totients Jₖ are rationally independent together with 1 and e. The result holds for
+    individual residue classes when e is replaced by the corresponding constant-function sums.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11A25
+sources:
+- title: The factorial sum of σ₂−J₂ is irrational
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00511v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Erdős 252. Irrationality of the factorial divisor-sum series
+  authors:
+  - Tokengrinder
+  id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/PROOF.md
+  type: paper
+  relationship: background
+  note: The factorial expansion, progression means and integrality argument are used through
+    the port in PeriodicFactorial. The paper also discusses the proposed extension to Jordan
+    totients.
+- title: Factorial divisor sums in residue classes
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00147v1
+  type: paper
+  relationship: background
+  note: Imports the alignment, shift identities, limit estimates and the port of Erdos252.
+- title: Linear independence of factorial divisor sums
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00272v1
+  type: paper
+  relationship: background
+  note: Adapts the mixed-degree grid, rational kernel and periodic reduction to two families.
+- title: Factorial sums of totients with arbitrary prime signs
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00353v1
+  type: paper
+  relationship: background
+  note: Imports the signed squarefree weights and the rationality criterion used at degree
+    zero. The product expansion is adapted to arbitrary positive degrees.
+status:
+  scope: Ten unconditional declarations cover Theorems 1 and 3, Corollary 2 in its factorial-series
+    formulation, the refinement criterion, the Jordan product identity, and the exponential
+    moment formula.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the mathematical argument and drafted
+      the manuscript and checks. Two AI researchers reviewed the proof and exposition. An independent
+      AI audit checked the theorems and corollary and reproduced the finite rank and kernel
+      calculations. See https://hexagonmath.org/2612.00511v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex developed and tested the Lean proofs locally, using Mathlib, the three
+      prior factorial projects and the credited Erdos252 port. Independent replay uses Comparator,
+      Con-Ron and NanoDa.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: The two families are indexed by a Boolean and every finite degree cutoff is
+    allowed. The constant sequence has a zero term at n = 0, hence sums to e − 1. The global
+    statement uses e directly. The proof uses a larger grid, the same three prime valuations
+    and a telescoping product for the positivity of the means. The degree-zero case uses a
+    previous factorial criterion. The fractions use the Jordan product for the primitive count.
+    The identification with the cardinality of the tuple set, the small grids and numerical
+    checks are outside the targets. Placeholders occur only in the independent Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: JordanSums
+  statements:
+  - source: Theorem 1, quadratic difference
+    lean: JordanSums.quadratic
+    module: JordanSumsSolution
+    status: proved
+  - source: Section 1, rational multiples of the Jordan sum
+    lean: JordanSums.difference
+    module: JordanSumsSolution
+    status: proved
+  - source: Theorem 1, independence with 1 and e
+    lean: JordanSums.independence
+    module: JordanSumsSolution
+    status: proved
+  - source: Theorem 3, fixed modulus
+    lean: JordanSums.classes
+    module: JordanSumsSolution
+    status: proved
+  - source: Corollary 2, fractions expressed as series
+    lean: JordanSums.fractions
+    module: JordanSumsSolution
+    status: proved
+  - source: Section 1, Dobiński formula
+    lean: JordanSums.dobinski
+    module: JordanSumsSolution
+    status: proved
+  - source: Section 1, Jordan product formula
+    lean: JordanSums.jordan_formula
+    module: JordanSumsSolution
+    status: proved
+  - source: Sections 3 and 4, periodic irrationality
+    lean: JordanSums.irrational_weighted_series
+    module: JordanSumsSolution
+    status: proved
+  - source: Section 4, periodic relations
+    lean: JordanSums.relation
+    module: JordanSumsSolution
+    status: proved
+  - source: Section 4, common refinement across moduli
+    lean: JordanSums.refinement
+    module: JordanSumsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
+  relationship: builds-on
+  note: Three credited files in PeriodicFactorial supply the factorial remainder estimate,
+    affine divisor means, fresh primes and integrality.
+- id: https://github.com/twinheterodox/factorial-series/tree/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean
+  relationship: builds-on
+  note: Imports the alignment, shift identities, limit estimates and the port of Erdos252.
+- id: https://github.com/twinheterodox/factorial-series/tree/2fdf1f10bd9d48fb701202bdab2e2a98a6506f26/mixed-factorial-divisor-sums/lean
+  relationship: builds-on
+  note: Adapts the mixed-degree grid, rational kernel and periodic reduction to two families.
+- id: https://github.com/twinheterodox/factorial-series/tree/4330205ab4d3ee67249cc52614fcb265a4ff3bcf/factorial-sums-of-totients/lean
+  relationship: builds-on
+  note: Imports the signed squarefree weights and the rationality criterion used at degree
+    zero. The product expansion is adapted to arbitrary positive degrees.

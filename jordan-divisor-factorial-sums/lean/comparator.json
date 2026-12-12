@@ -1,0 +1,22 @@
+{
+  "challenge_module": "JordanSumsChallenge",
+  "solution_module": "JordanSumsSolution",
+  "theorem_names": [
+    "JordanSums.quadratic",
+    "JordanSums.difference",
+    "JordanSums.independence",
+    "JordanSums.classes",
+    "JordanSums.fractions",
+    "JordanSums.dobinski",
+    "JordanSums.jordan_formula",
+    "JordanSums.irrational_weighted_series",
+    "JordanSums.relation",
+    "JordanSums.refinement"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
