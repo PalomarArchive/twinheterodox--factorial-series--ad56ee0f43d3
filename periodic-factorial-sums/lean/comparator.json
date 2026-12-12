@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PeriodicFactorialChallenge",
+  "solution_module": "PeriodicFactorialSolution",
+  "theorem_names": [
+    "PeriodicFactorial.convergence",
+    "PeriodicFactorial.class_convergence",
+    "PeriodicFactorial.irrational_weighted",
+    "PeriodicFactorial.irrational_classes",
+    "PeriodicFactorial.independent",
+    "PeriodicFactorial.parity",
+    "PeriodicFactorial.example_five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

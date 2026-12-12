@@ -1,0 +1,28 @@
+name = "periodic-factorial-sums"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PeriodicFactorial"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "erdos252"
+git = "https://github.com/tokengr1nder/Erdos252"
+rev = "46b9fd26361faf669bcd7e4495e63678bfa6a735"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "PeriodicFactorial"
+
+[[lean_lib]]
+name = "PeriodicFactorialSolution"
+
+[[lean_lib]]
+name = "PeriodicFactorialChallenge"

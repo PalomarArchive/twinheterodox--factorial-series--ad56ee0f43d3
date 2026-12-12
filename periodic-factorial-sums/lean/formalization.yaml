@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: Factorial divisor sums in residue classes
+  description: For each nonnegative integer k and positive modulus m, the residue-class sums
+    of σₖ(n)/n! together with 1 are linearly independent over the rationals. Equivalently,
+    the factorial divisor series is irrational for every nonzero periodic rational weight.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11A25
+sources:
+- title: Factorial divisor sums in residue classes
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00147v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Erdős 252. Irrationality of the factorial divisor-sum series
+  authors:
+  - Tokengrinder
+  id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/PROOF.md
+  type: paper
+  relationship: background
+  note: The paper uses the expansion of the scaled factorial tail, the finite-difference argument
+    and the progression means that detect one shift. The periodic version adds simultaneous
+    alignment of all tail starting points.
+status:
+  scope: Theorem 1 in both formulations for all k ≥ 0 and m ≥ 1. Seven unconditional targets
+    include convergence, irrationality of every nonzero rational combination, linear independence
+    with 1, the parity case and the example E − 2O at k = 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the proof and drafted the paper. Two
+      AI reviewers examined the draft. A separate audit checked the signed estimates, finite
+      differences and progression means. See https://hexagonmath.org/2612.00147v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex developed the periodic extension locally in Lean using Mathlib and the
+      pinned Erdos252 development. Comparator, Con-Ron and NanoDa checked the proof exports.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: Series start at zero because the divisor sum vanishes there. The period is positive
+    and the degree is arbitrary. The progression uses the spacing m times (F + k + 2)! instead
+    of m times F!, with F = (k + 2)^k − 1. This ensures the depths are strictly smaller than
+    the spacing even at degree zero. The degree-zero argument uses a single surviving shift
+    and positivity. The signed error estimate is used in its vanishing scaled form. Rational
+    linear independence is expressed by the vanishing of all coefficients, including the constant.
+    The finite numerical checks are separate. Placeholders occur only in the independent Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: PeriodicFactorial
+  statements:
+  - source: Section 2, convergence for periodic weights
+    lean: PeriodicFactorial.convergence
+    module: PeriodicFactorialSolution
+    status: proved
+  - source: Section 1, convergence of a class sum
+    lean: PeriodicFactorial.class_convergence
+    module: PeriodicFactorialSolution
+    status: proved
+  - source: Theorem 1, periodic formulation
+    lean: PeriodicFactorial.irrational_weighted
+    module: PeriodicFactorialSolution
+    status: proved
+  - source: Theorem 1, irrationality of a nonzero combination
+    lean: PeriodicFactorial.irrational_classes
+    module: PeriodicFactorialSolution
+    status: proved
+  - source: Theorem 1, independence with 1
+    lean: PeriodicFactorial.independent
+    module: PeriodicFactorialSolution
+    status: proved
+  - source: Section 1, even and odd parts
+    lean: PeriodicFactorial.parity
+    module: PeriodicFactorialSolution
+    status: proved
+  - source: Section 1, E − 2O
+    lean: PeriodicFactorial.example_five
+    module: PeriodicFactorialSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
+  relationship: builds-on
+  note: Pinned Lake dependency erdos252. Imports Erdos252.Solution, Generalizations.WeightedTail
+    and Generalizations.FactorialWeights. Uses convergence, grid indices, finite differences,
+    the isolated-shift theorem, factorial integrality and the weighted remainder estimate.
+    The period-dependent grid, congruences and cancellation through the residue-class theorem
+    are proved here.
