@@ -12,6 +12,6 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Divisor sums in residue classes
 
-- [Factorial divisor sums in residue classes](periodic-factorial-sums/output/pdf/periodic-factorial-sums.pdf) · [Source and checks](periodic-factorial-sums/)
+- [Factorial divisor sums in residue classes](periodic-factorial-sums/output/pdf/periodic-factorial-sums.pdf) · [Source and checks](periodic-factorial-sums/) · [Lean](https://github.com/twinheterodox/factorial-series/blob/fdf1de3f3efaa0e1f27ffa255d1c9334f6af089e/periodic-factorial-sums/lean/README.md)
 
 Earlier publications cite files at the top level of this repository. Those paths preserve the published copies. The linked paper directories contain the maintained sources.

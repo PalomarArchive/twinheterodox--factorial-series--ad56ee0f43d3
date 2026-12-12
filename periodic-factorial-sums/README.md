@@ -9,6 +9,12 @@ Let $E$ and $O$ be the even and odd parts of $\sum_{n\ge1}\sigma_5(n)/n!$, where
 
 For every fixed integer $k\ge0$ and modulus $m\ge1$, the $m$ residue-class sums of $\sigma_k(n)/n!$, together with $1$, are linearly independent over the rationals.
 
+## Lean formalization
+
+[Hexagon 2612.00147v1](https://hexagonmath.org/2612.00147v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/fdf1de3f3efaa0e1f27ffa255d1c9334f6af089e/periodic-factorial-sums/lean/README.md)
+
+Lean proves both formulations of Theorem 1 for every degree and every positive period, including the irrationality of $E-2O$. The proof guide explains how the starting points of the factorial tails are chosen to align the weights.
+
 ## Reproduction
 
 Run `make` to build the five-page paper with pdfLaTeX. Run `make check` with Python 3.8 or later to reproduce both sets of exact arithmetic checks. They use only the standard library.
