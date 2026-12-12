@@ -1,1 +1,3 @@
-import PeriodicFactorial.Classes
+module
+
+public import PeriodicFactorial.Classes

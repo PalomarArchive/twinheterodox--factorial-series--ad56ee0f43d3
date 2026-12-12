@@ -1,6 +1,10 @@
-import PeriodicFactorial.Difference
-import PeriodicFactorial.Progression
-import Generalizations.FactorialWeights
+module
+
+public import PeriodicFactorial.Difference
+public import PeriodicFactorial.Progression
+public import PeriodicFactorial.ThirdParty.FactorialWeights
+
+@[expose] public section
 
 noncomputable section
 namespace PeriodicFactorial

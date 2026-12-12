@@ -15,18 +15,6 @@
    "configFile": "lakefile.lean"
   },
   {
-   "url": "https://github.com/tokengr1nder/Erdos252",
-   "type": "git",
-   "subDir": null,
-   "scope": "",
-   "rev": "46b9fd26361faf669bcd7e4495e63678bfa6a735",
-   "name": "erdos252",
-   "manifestFile": "lake-manifest.json",
-   "inputRev": "46b9fd26361faf669bcd7e4495e63678bfa6a735",
-   "inherited": false,
-   "configFile": "lakefile.toml"
-  },
-  {
    "url": "https://github.com/leanprover-community/plausible",
    "type": "git",
    "subDir": null,

@@ -1,5 +1,9 @@
-import PeriodicFactorial.Defs
-import PeriodicFactorial.Obstruction
+module
+
+public import PeriodicFactorial.Defs
+public import PeriodicFactorial.Obstruction
+
+@[expose] public section
 
 noncomputable section
 namespace PeriodicFactorial

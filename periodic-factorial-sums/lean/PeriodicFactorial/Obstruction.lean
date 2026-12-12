@@ -1,4 +1,8 @@
-import PeriodicFactorial.Error
+module
+
+public import PeriodicFactorial.Error
+
+@[expose] public section
 
 noncomputable section
 namespace PeriodicFactorial

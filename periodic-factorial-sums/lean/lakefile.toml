@@ -9,11 +9,6 @@ relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 
 [[require]]
-name = "erdos252"
-git = "https://github.com/tokengr1nder/Erdos252"
-rev = "46b9fd26361faf669bcd7e4495e63678bfa6a735"
-
-[[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"

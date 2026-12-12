@@ -1,1 +1,3 @@
-import PeriodicFactorial
+module
+
+public import PeriodicFactorial

@@ -1,4 +1,8 @@
-import Erdos252.Solution
+module
+
+public import PeriodicFactorial.ThirdParty.Solution
+
+@[expose] public section
 
 noncomputable section
 namespace PeriodicFactorial

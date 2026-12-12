@@ -1,4 +1,8 @@
-import PeriodicFactorial.Limit
+module
+
+public import PeriodicFactorial.Limit
+
+@[expose] public section
 
 noncomputable section
 namespace PeriodicFactorial

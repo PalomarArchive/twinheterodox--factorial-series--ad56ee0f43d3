@@ -1,0 +1,16 @@
+Factorial divisor sums in residue classes
+twinheterodox
+
+The three Lean files in PeriodicFactorial/ThirdParty are adapted from
+Tokengrinder, Erdos252, revision 46b9fd26361faf669bcd7e4495e63678bfa6a735.
+https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
+
+Erdos252/Solution.lean
+Generalizations/WeightedTail.lean
+Generalizations/FactorialWeights.lean
+
+These files retain the upstream GNU General Public License version 3.
+See PeriodicFactorial/ThirdParty/LICENSE for the full text. On 12 December
+2026 twinheterodox changed the module headers, imports (including an explicit Cesàro import) and declaration
+visibility to build with Lean 4.36. The proof bodies are unchanged.
+The root Apache license covers project-owned material.

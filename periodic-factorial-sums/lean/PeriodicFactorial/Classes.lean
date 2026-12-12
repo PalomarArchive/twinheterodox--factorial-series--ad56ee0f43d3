@@ -1,4 +1,8 @@
-import PeriodicFactorial.Irrationality
+module
+
+public import PeriodicFactorial.Irrationality
+
+@[expose] public section
 
 noncomputable section
 namespace PeriodicFactorial

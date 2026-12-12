@@ -108,8 +108,9 @@ acknowledgements: Prepared with Codex using Lean and Mathlib.
 related_formalizations:
 - id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
   relationship: builds-on
-  note: Pinned Lake dependency erdos252. Imports Erdos252.Solution, Generalizations.WeightedTail
-    and Generalizations.FactorialWeights. Uses convergence, grid indices, finite differences,
-    the isolated-shift theorem, factorial integrality and the weighted remainder estimate.
-    The period-dependent grid, congruences and cancellation through the residue-class theorem
-    are proved here.
+  note: Ports Erdos252.Solution, Generalizations.WeightedTail and Generalizations.FactorialWeights
+    at this revision to the Lean 4.36 module system in PeriodicFactorial/ThirdParty. Their
+    upstream license and proof bodies are retained. Uses convergence, grid indices, finite
+    differences, the isolated-shift theorem, factorial integrality and the weighted remainder
+    estimate. The period-dependent grid, congruences and cancellation through the residue-class
+    theorem are proved here.

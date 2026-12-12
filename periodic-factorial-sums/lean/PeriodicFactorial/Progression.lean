@@ -1,4 +1,8 @@
-import PeriodicFactorial.Grid
+module
+
+public import PeriodicFactorial.Grid
+
+@[expose] public section
 
 noncomputable section
 namespace PeriodicFactorial

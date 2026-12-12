@@ -1,4 +1,8 @@
-import PeriodicFactorial.Reduction
+module
+
+public import PeriodicFactorial.Reduction
+
+@[expose] public section
 
 noncomputable section
 namespace PeriodicFactorial
