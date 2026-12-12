@@ -1,0 +1,27 @@
+name = "factorial-sums-of-totients"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PrimeSigns"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "periodic-factorial-sums"
+path = "../../periodic-factorial-sums/lean"
+
+[[lean_lib]]
+name = "PrimeSigns"
+
+[[lean_lib]]
+name = "PrimeSignsSolution"
+
+[[lean_lib]]
+name = "PrimeSignsChallenge"

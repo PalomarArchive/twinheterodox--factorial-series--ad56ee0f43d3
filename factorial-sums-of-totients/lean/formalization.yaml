@@ -1,0 +1,128 @@
+version: v0.4
+project:
+  name: Factorial sums of totients with arbitrary prime signs
+  description: The factorial sums for arbitrary prime signs are linearly independent together
+    with 1, e and the factorial sum of the divisor function. Sublinear integer perturbations
+    have an exact rationality criterion. The formalization also proves the integer-parameter
+    extension and the sharp growth threshold.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11A25
+sources:
+- title: Factorial sums of totients with arbitrary prime signs
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00353v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Erdős 252. Irrationality of the factorial divisor-sum series
+  authors:
+  - Tokengrinder
+  id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/PROOF.md
+  type: paper
+  relationship: background
+  note: The project uses the integer factorial tail and divisor bound from the port of Erdos252
+    supplied by PeriodicFactorial.
+status:
+  scope: Ten unconditional targets cover Theorem 1 with its adjoining criterion, the sigma
+    minus psi example, both parts of Theorem 3, Corollary 4 and the sharpness construction
+    for every positive M.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the proof, drafted the paper and wrote
+      the checks. Two AI agents reviewed the mathematical argument and exposition. An independent
+      AI audit reproduced the finite computations and checked the proofs. See https://hexagonmath.org/2612.00353v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex developed the proof locally in Lean using Mathlib and selected factorial-tail
+      lemmas from a sibling project. The project is checked with Comparator, Con-Ron and NanoDa.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: Prime assignments are integer sequences constrained at primes. Independence
+    quantifies over all finite lists with pairwise distinct restrictions to primes. Factorial
+    sums start with a zero term. Finite support is eventual vanishing. The argument recovers
+    divisor weights by strong induction and uses the tail recurrence in both directions. The
+    finite numerical examples and the historical discussion of algebraic coefficients are outside
+    the targets. Placeholders occur only in the independent Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: PrimeSigns
+  statements:
+  - source: Theorem 1, independence for arbitrary signs
+    lean: PrimeSigns.independent
+    module: PrimeSignsSolution
+    status: proved
+  - source: Theorem 1, adjoining a sublinear sequence
+    lean: PrimeSigns.adjoin
+    module: PrimeSignsSolution
+    status: proved
+  - source: Section 3, integer relations including the extra sequence
+    lean: PrimeSigns.rational_relation
+    module: PrimeSignsSolution
+    status: proved
+  - source: Section 1, sigma minus psi
+    lean: PrimeSigns.sigma_psi
+    module: PrimeSignsSolution
+    status: proved
+  - source: Corollary 4, arbitrary integer parameters
+    lean: PrimeSigns.integer_parameters
+    module: PrimeSignsSolution
+    status: proved
+  - source: Theorem 3, rationality with a perturbation
+    lean: PrimeSigns.rational_iff
+    module: PrimeSignsSolution
+    status: proved
+  - source: Theorem 3, the unperturbed numerator
+    lean: PrimeSigns.irrational_F
+    module: PrimeSignsSolution
+    status: proved
+  - source: Section 2, collection by divisors
+    lean: PrimeSigns.collect
+    module: PrimeSignsSolution
+    status: proved
+  - source: Theorem 3, the series in K
+    lean: PrimeSigns.irrational_kernel
+    module: PrimeSignsSolution
+    status: proved
+  - source: Section 4, sharpness at linear growth
+    lean: PrimeSigns.sharp
+    module: PrimeSignsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/factorial-series/tree/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean
+  relationship: builds-on
+  note: Unchanged sibling Lake package. PrimeSigns imports PeriodicFactorial.ThirdParty.FactorialWeights
+    for the normalized factorial tail, its eventual integrality and the bound on the divisor
+    count.
+- id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
+  relationship: builds-on
+  note: The three credited upstream files are provided by the PeriodicFactorial library. The
+    general tail approximation, prime-limit argument and sign recovery are developed here.

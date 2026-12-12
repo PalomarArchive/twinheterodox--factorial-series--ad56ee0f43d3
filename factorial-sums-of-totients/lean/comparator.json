@@ -1,0 +1,22 @@
+{
+  "challenge_module": "PrimeSignsChallenge",
+  "solution_module": "PrimeSignsSolution",
+  "theorem_names": [
+    "PrimeSigns.independent",
+    "PrimeSigns.adjoin",
+    "PrimeSigns.rational_relation",
+    "PrimeSigns.sigma_psi",
+    "PrimeSigns.integer_parameters",
+    "PrimeSigns.rational_iff",
+    "PrimeSigns.irrational_F",
+    "PrimeSigns.collect",
+    "PrimeSigns.irrational_kernel",
+    "PrimeSigns.sharp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
