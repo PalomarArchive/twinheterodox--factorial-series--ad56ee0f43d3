@@ -1,0 +1,132 @@
+version: v0.4
+project:
+  name: Linear independence of factorial divisor sums
+  description: The factorial series of divisor powers of all nonnegative degrees, split into
+    classes of any fixed positive modulus, are linearly independent together with 1 over the
+    rationals. Refinement to a common modulus characterizes all finite rational relations across
+    moduli.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11A25
+sources:
+- title: Linear independence of factorial divisor sums
+  authors: &id001
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00272v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Factorial divisor sums in residue classes
+  authors: *id001
+  id: https://hexagonmath.org/2612.00147v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The period-aligned progression, factorial tail estimates and isolation criterion from
+    the fixed-degree proof are reused here.
+- title: Erdős 252. Irrationality of the factorial divisor-sum series
+  authors:
+  - Tokengrinder
+  id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/PROOF.md
+  type: paper
+  relationship: background
+  note: Factorial tails and mean estimates used through the fixed-degree Lean library.
+status:
+  scope: Both theorems and both corollaries. Nine unconditional targets cover all finite degree
+    ranges, periodic rational weights, polynomial divisor sums, the degree-five plus degree-two
+    example, the alternating series and the common-modulus criterion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the proof, drafted the manuscript and
+      wrote the checks. Two AI reviewers checked the argument. A separate audit checked the
+      cancellation matrix and progression means. See https://hexagonmath.org/2612.00272v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex developed the proof locally in Lean with Mathlib, reusing the fixed-degree
+      project as a sibling Lake package. The proof exports are checked with Comparator, Con-Ron
+      and NanoDa.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: The zero term vanishes. The proof uses a larger rectangular set of cancellation
+    equations, including redundant ones. It embeds the grid into a larger fixed-degree grid,
+    padding the high digits with zeros. The degree-zero case is the fixed-degree theorem. The
+    common-modulus criterion allows repeated classes and zero coefficients. The rank computation
+    for the example and other finite checks are separate. Placeholders occur only in the independent
+    Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: MixedFactorial
+  statements:
+  - source: Theorem 3, periodic weights as a sum over degrees
+    lean: MixedFactorial.irrational_combo
+    module: MixedFactorialSolution
+    status: proved
+  - source: Theorem 3, single weighted series
+    lean: MixedFactorial.irrational_weighted_series
+    module: MixedFactorialSolution
+    status: proved
+  - source: Theorem 1, independence across degrees
+    lean: MixedFactorial.degrees
+    module: MixedFactorialSolution
+    status: proved
+  - source: Theorem 3, independence in residue classes
+    lean: MixedFactorial.classes
+    module: MixedFactorialSolution
+    status: proved
+  - source: Corollary 2, polynomial divisor sums
+    lean: MixedFactorial.polynomial
+    module: MixedFactorialSolution
+    status: proved
+  - source: Corollary 2, the sum of degrees 5 and 2
+    lean: MixedFactorial.example_sum
+    module: MixedFactorialSolution
+    status: proved
+  - source: Section 1, polynomial weights by class
+    lean: MixedFactorial.residue_polynomial
+    module: MixedFactorialSolution
+    status: proved
+  - source: Section 1, full and alternating series
+    lean: MixedFactorial.alternating
+    module: MixedFactorialSolution
+    status: proved
+  - source: Corollary 6, complete criterion for relations across moduli
+    lean: MixedFactorial.refinement
+    module: MixedFactorialSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/factorial-series/tree/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean
+  relationship: builds-on
+  note: Local Lake dependency on the unchanged fixed-degree project. Uses the progression and
+    shift construction, the weighted block error, the scaled tail and the isolated shift criterion.
+    The new grid, common kernel and simultaneous cancellation are proved in MixedFactorial.
+- id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
+  relationship: builds-on
+  note: Imported through the PeriodicFactorial library, which contains the three credited upstream
+    files ported to Lean modules.

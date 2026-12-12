@@ -1,0 +1,21 @@
+{
+  "challenge_module": "MixedFactorialChallenge",
+  "solution_module": "MixedFactorialSolution",
+  "theorem_names": [
+    "MixedFactorial.irrational_combo",
+    "MixedFactorial.irrational_weighted_series",
+    "MixedFactorial.degrees",
+    "MixedFactorial.classes",
+    "MixedFactorial.polynomial",
+    "MixedFactorial.example_sum",
+    "MixedFactorial.residue_polynomial",
+    "MixedFactorial.alternating",
+    "MixedFactorial.refinement"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
