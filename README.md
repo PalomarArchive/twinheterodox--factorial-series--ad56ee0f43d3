@@ -7,7 +7,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 ## Divisor sums and totients
 
 - [Linear independence of factorial divisor sums](mixed-factorial-divisor-sums/output/pdf/mixed-factorial-divisor-sums.pdf) · [Source and checks](mixed-factorial-divisor-sums/) · [Lean](https://github.com/twinheterodox/factorial-series/blob/2fdf1f10bd9d48fb701202bdab2e2a98a6506f26/mixed-factorial-divisor-sums/lean/README.md)
-- [The factorial sum of σ₂−J₂ is irrational](jordan-divisor-factorial-sums/output/pdf/jordan-divisor-factorial-sums.pdf) · [Source and checks](jordan-divisor-factorial-sums/README.md)
+- [The factorial sum of σ₂−J₂ is irrational](jordan-divisor-factorial-sums/output/pdf/jordan-divisor-factorial-sums.pdf) · [Source and checks](jordan-divisor-factorial-sums/README.md) · [Lean](https://github.com/twinheterodox/factorial-series/blob/3d7beddbfdbb78850f2b12fc033bce60627d7b39/jordan-divisor-factorial-sums/lean/README.md)
 - [Factorial sums of totients with arbitrary prime signs](factorial-sums-of-totients/output/pdf/factorial-sums-of-totients.pdf) · [Source and checks](factorial-sums-of-totients/README.md) · [Lean](https://github.com/twinheterodox/factorial-series/blob/4330205ab4d3ee67249cc52614fcb265a4ff3bcf/factorial-sums-of-totients/lean/README.md)
 
 ## Divisor sums in residue classes

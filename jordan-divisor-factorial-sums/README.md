@@ -62,6 +62,12 @@ Bell factors through degree nine and the finite progression means.
 [`review/scope.txt`](review/scope.txt) records the mathematical and exposition reviews.
 [`paper/build-record.json`](paper/build-record.json) records the build and verification environment.
 
+## Lean formalization
+
+[Hexagon 2612.00511v1](https://hexagonmath.org/2612.00511v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/3d7beddbfdbb78850f2b12fc033bce60627d7b39/jordan-divisor-factorial-sums/lean/README.md)
+
+Lean verifies the quadratic difference and the full independence theorems for divisor sums and Jordan totients. It also proves the fraction formula and independence in Corollary 2 using the Jordan product for the primitive count.
+
 ## License
 
 Project-owned material in this repository, including the corresponding files

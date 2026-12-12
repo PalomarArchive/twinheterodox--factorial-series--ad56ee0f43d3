@@ -1,13 +1,14 @@
 {
   "title": "The factorial sum of σ₂−J₂ is irrational",
   "author": "twinheterodox",
-  "edition": "4 December 2026, with the quadratic difference in Theorem 1 and the comparison for opposite signs in Section 2",
+  "edition": "4 December 2026, with the quadratic difference in Theorem 1 and the comparison for opposite signs in Section 2 and updated with the Lean formalization",
   "source": "paper/jordan-divisor-factorial-sums.tex",
   "output": "output/pdf/jordan-divisor-factorial-sums.pdf",
   "pages": 7,
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "build": "Two passes of pdfLaTeX via make in a fresh directory reproduced the reader PDF byte for byte.",
-  "verification": "A clean run of make -s check reproduced checks/expected.txt. The independent audit program reproduced checks/independent_expected.txt, including the fourteen nonzero line sums and the rank of 110. The final auditor's separate calculation reproduced the opening example and the recorded rational bounds on the quadratic difference. All seven rendered pages were inspected. All 34 internal PDF links resolved, and all 44 internal and external link annotations contained visibly colored text. qpdf found no syntax or stream-encoding errors.",
+  "verification": "The original checks and independent audit reproduced both recorded outputs. The revised PDF built identically twice and contains the pinned proof link. The original audit scope is recorded in review/scope.txt.",
   "python_tested": "3.14.4",
-  "sympy_tested": "1.14.0"
+  "sympy_tested": "1.14.0",
+  "lean": "https://github.com/twinheterodox/factorial-series/blob/3d7beddbfdbb78850f2b12fc033bce60627d7b39/jordan-divisor-factorial-sums/lean/README.md"
 }
