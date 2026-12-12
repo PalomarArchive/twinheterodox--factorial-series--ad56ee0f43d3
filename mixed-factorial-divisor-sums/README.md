@@ -19,6 +19,12 @@ For each fixed modulus, the independence persists when every sum is split into i
 
 Run `make` to build the eight-page paper and `make check` to run the five exact-arithmetic programs. The [build instructions](README.txt) list the dependencies. The [recorded output](checks/expected.txt) and the [audit summary](review/scope.txt) document the finite calculations and the review of the proof.
 
+## Lean formalization
+
+[Hexagon 2612.00272v1](https://hexagonmath.org/2612.00272v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/2fdf1f10bd9d48fb701202bdab2e2a98a6506f26/mixed-factorial-divisor-sums/lean/README.md)
+
+Lean proves Theorems 1 and 3 and Corollaries 2 and 6, including the exact criterion for relations between moduli. The proof guide describes how a single combination of factorial tails works in all degrees.
+
 ## License
 
 Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
