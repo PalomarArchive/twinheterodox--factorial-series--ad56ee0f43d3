@@ -47,16 +47,28 @@ sources:
   - twinheterodox
   id: https://hexagonmath.org/2612.00272v1
   type: paper
-  relationship: background
-  note: Adapts the mixed-degree grid, rational kernel and periodic reduction to two families.
+  relationship: adapts
+  note: Setting the Jordan coefficients to zero recovers the mixed-degree divisor result. The
+    current theorem gives simultaneous independence with the positive-degree Jordan totients,
+    including restrictions to residue classes. It extends the mixed grid and periodic reduction
+    to both families.
 - title: Factorial sums of totients with arbitrary prime signs
   authors:
   - twinheterodox
   id: https://hexagonmath.org/2612.00353v1
   type: paper
-  relationship: background
-  note: Imports the signed squarefree weights and the rationality criterion used at degree
-    zero. The product expansion is adapted to arbitrary positive degrees.
+  relationship: adapts
+  note: The degree-one specialization of Theorem 3 for divisor and totient weights depending
+    on gcd(n,m) is covered by the residue-class result here. The extension allows arbitrary
+    positive degrees. The more general prime-sign family is a separate result.
+- title: Genuine extensions of the E252 argument
+  authors:
+  - Tokengrinder
+  id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/Generalizations/README.md#L73-L95
+  type: webpage
+  relationship: other
+  note: The discussion proposes Jordan totients as an extension. The present theorem treats
+    their factorial series jointly with divisor sums.
 status:
   scope: Ten unconditional declarations cover Theorems 1 and 3, Corollary 2 in its factorial-series
     formulation, the refinement criterion, the Jordan product identity, and the exponential
@@ -76,7 +88,8 @@ automation:
     tool_setup: Under human direction Codex developed the mathematical argument and drafted
       the manuscript and checks. Two AI researchers reviewed the proof and exposition. An independent
       AI audit checked the theorems and corollary and reproduced the finite rank and kernel
-      calculations. See https://hexagonmath.org/2612.00511v1#provenance
+      calculations. Both AI reviewers identified the Taylor coefficient needed in the bound
+      following equation (4). https://github.com/twinheterodox/factorial-series/blob/3d7beddbfdbb78850f2b12fc033bce60627d7b39/jordan-divisor-factorial-sums/review/scope.txt
   - method: agent
     models: []
     framework: OpenAI Codex
