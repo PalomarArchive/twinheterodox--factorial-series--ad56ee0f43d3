@@ -30,10 +30,36 @@ sources:
   - Tokengrinder
   id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/PROOF.md
   type: paper
-  relationship: background
-  note: The paper uses the expansion of the scaled factorial tail, the finite-difference argument
-    and the progression means that detect one shift. The periodic version adds simultaneous
-    alignment of all tail starting points.
+  relationship: adapts
+  note: The unweighted series and the alternating series for positive degrees are periodic cases
+    of the new result. Period alignment extends the finite-difference and progression-mean argument
+    to every nonzero periodic rational weight. General geometric weights are outside this assertion.
+- title: Irrationality of the residue-class subseries of ∑ σₖ(n)/n! modulo M for 3k/8 < M ≤
+    k/2
+  authors:
+  - Y. Yu
+  id: https://doi.org/10.5281/zenodo.24703435
+  type: paper
+  relationship: adapts
+  note: Corollary 2 gives separate irrationality of the even and odd parts at degree five. The
+    new result gives independence with 1.
+- title: 'A residue-class variant of Erdős Problem 252: irrationality for moduli M > k/3'
+  authors:
+  - Y. Yu
+  id: https://doi.org/10.5281/zenodo.24704743
+  type: paper
+  relationship: adapts
+  note: Theorem 1 here removes the modulus restriction and treats all classes jointly at each
+    fixed degree.
+- title: 'Erdős Problem 252: irrationality for periodic weights with one allowed nonzero entry
+    in a block'
+  authors:
+  - Y. Yu
+  id: https://doi.org/10.5281/zenodo.24718957
+  type: paper
+  relationship: adapts
+  note: The new theorem treats every nonzero periodic rational weight at every nonnegative degree
+    without a sparse block condition.
 status:
   scope: Theorem 1 in both formulations for all k ≥ 0 and m ≥ 1. Seven unconditional targets
     include convergence, irrationality of every nonzero rational combination, linear independence
