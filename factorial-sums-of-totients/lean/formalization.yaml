@@ -34,6 +34,17 @@ sources:
   relationship: background
   note: The project uses the integer factorial tail and divisor bound from the port of Erdos252
     supplied by PeriodicFactorial.
+- title: On the irrationality of certain series
+  authors:
+  - P. Erdős
+  - E. G. Straus
+  id: https://doi.org/10.2140/pjm.1974.55.85
+  type: paper
+  relationship: adapts
+  note: At factorial denominators Theorem 3.7 treats Euler’s totient and the sum of divisors
+    with a restricted auxiliary numerator. Theorem 1 recovers the totient by taking all prime
+    signs negative, permits arbitrary sign assignments and gives an exact criterion for sublinear
+    integer perturbations.
 status:
   scope: Ten unconditional targets cover Theorem 1 with its adjoining criterion, the sigma
     minus psi example, both parts of Theorem 3, Corollary 4 and the sharpness construction
