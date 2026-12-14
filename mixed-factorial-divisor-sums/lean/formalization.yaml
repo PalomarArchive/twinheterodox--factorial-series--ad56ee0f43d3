@@ -30,10 +30,11 @@ sources:
   authors: *id001
   id: https://hexagonmath.org/2612.00147v1
   type: paper
-  relationship: background
+  relationship: adapts
   license: CC-BY-4.0
-  note: The period-aligned progression, factorial tail estimates and isolation criterion from
-    the fixed-degree proof are reused here.
+  note: The earlier theorem gives independence of the residue-class sums at one fixed degree.
+    Theorem 3 allows both class and degree to vary jointly, retaining the period alignment and
+    isolation argument.
 - title: Erdős 252. Irrationality of the factorial divisor-sum series
   authors:
   - Tokengrinder
@@ -41,6 +42,32 @@ sources:
   type: paper
   relationship: background
   note: Factorial tails and mean estimates used through the fixed-degree Lean library.
+- title: Genuine extensions of the E252 argument
+  authors:
+  - Tokengrinder
+  id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/Generalizations/README.md#L73-L95
+  type: webpage
+  relationship: other
+  note: The question on polynomial divisor sums motivates Theorem 1, which proves joint independence
+    at arbitrary finite degree.
+- title: On the ℚ-linear independence of the sums ∑ σₖ(n)/n!
+  authors:
+  - A. Deajim
+  - S. Siksek
+  id: https://doi.org/10.1016/j.jnt.2010.11.009
+  type: paper
+  relationship: adapts
+  note: The earlier result for degrees 1 through 50 assumes Schinzel’s hypothesis H. Theorem
+    1 treats any finite degree range unconditionally and includes degree zero.
+- title: 'Erdős Problem 252: Linear independence of residue-class subseries in a restricted
+    range'
+  authors:
+  - Y. Yu
+  id: https://doi.org/10.5281/zenodo.24718959
+  type: paper
+  relationship: adapts
+  note: The earlier result varies the degree in a restricted range for one class. Theorem 3
+    treats all classes of a fixed modulus and arbitrary nonnegative degrees jointly.
 status:
   scope: Both theorems and both corollaries. Nine unconditional targets cover all finite degree
     ranges, periodic rational weights, polynomial divisor sums, the degree-five plus degree-two
