@@ -166,19 +166,18 @@ related_formalizations:
   note: Earlier versions used a port of three modules from this development. The current proof
     uses new Lean implementations of the required results. The earlier source and mathematical
     contribution are credited in the fixed-degree project.
-- id: https://github.com/twinheterodox/factorial-series/tree/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean
+- id: https://github.com/twinheterodox/factorial-series/tree/bfad3e45855c951abd7debc207908a318cc473e2/periodic-factorial-sums/lean
   relationship: builds-on
-  note: Earlier revision of the related project. The fixed-degree project provides the digit
-    grid, alignment, weighted tail estimates and progression averages. The current checkout
-    uses the replacement implementation.
-- id: https://github.com/twinheterodox/factorial-series/tree/2fdf1f10bd9d48fb701202bdab2e2a98a6506f26/mixed-factorial-divisor-sums/lean
+  note: The fixed-degree project provides the digit grid, alignment, weighted tail estimates
+    and progression averages. The current checkout uses the replacement implementation.
+- id: https://github.com/twinheterodox/factorial-series/tree/bfad3e45855c951abd7debc207908a318cc473e2/mixed-factorial-divisor-sums/lean
   relationship: builds-on
-  note: Earlier revision of the related project. The simultaneous grid and kernel argument for
-    mixed degrees is adapted here to handle both families.
-- id: https://github.com/twinheterodox/factorial-series/tree/4330205ab4d3ee67249cc52614fcb265a4ff3bcf/factorial-sums-of-totients/lean
+  note: The simultaneous grid and kernel argument for mixed degrees is adapted here to handle
+    both families.
+- id: https://github.com/twinheterodox/factorial-series/tree/bfad3e45855c951abd7debc207908a318cc473e2/factorial-sums-of-totients/lean
   relationship: builds-on
-  note: Earlier revision of the related project. The signed squarefree expansion and the degree-zero
-    rationality criterion come from PrimeSigns.
+  note: The signed squarefree expansion and the degree-zero rationality criterion come from
+    PrimeSigns.
 - id: https://github.com/twinheterodox/factorial-series/tree/aad24fbb99eed16783b9d2dfe5ec0e75e9367e8b/jordan-divisor-factorial-sums/lean
   relationship: supersedes
   note: Previous proof of the same statements. This revision replaces the dependency on three

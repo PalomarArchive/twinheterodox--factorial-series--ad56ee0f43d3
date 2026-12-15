@@ -153,11 +153,10 @@ alignment:
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.
 related_formalizations:
-- id: https://github.com/twinheterodox/factorial-series/tree/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean
+- id: https://github.com/twinheterodox/factorial-series/tree/bfad3e45855c951abd7debc207908a318cc473e2/periodic-factorial-sums/lean
   relationship: builds-on
-  note: Earlier revision of the related project. The fixed-degree project provides the digit
-    grid, alignment, weighted tail estimates and progression averages. The current checkout
-    uses the replacement implementation.
+  note: The fixed-degree project provides the digit grid, alignment, weighted tail estimates
+    and progression averages. The current checkout uses the replacement implementation.
 - id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
   relationship: other
   note: Earlier versions used a port of three modules from this development. The current proof
