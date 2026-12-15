@@ -5,7 +5,7 @@ public import PrimeSigns.Growth
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {c h : ℕ → ℤ} {p m : ℕ}
@@ -40,7 +40,7 @@ theorem prime_formula (c : ℕ → ℤ) (hm : 0 < m) (hp : p.Prime) (hlt : m < p
   · exact fun _ _ _ _ h => Nat.eq_of_mul_eq_mul_right hp.pos h
 
 theorem integral_B (hc : sublinear c) (hh : sublinear h)
-    (hr : ¬ Irrational (∑' n, geometricTerm (pert c h) 1 n)) (m : ℕ) :
+    (hr : ¬ Irrational (∑' n, summand (pert c h) n)) (m : ℕ) :
     ∃ z : ℤ, B c m = z := by
   rcases m.eq_zero_or_pos with hm|hm
   · exact ⟨0,by simp [hm,B]⟩

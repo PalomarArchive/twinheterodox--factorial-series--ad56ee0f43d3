@@ -5,7 +5,7 @@ public import JordanSums.Weights
 @[expose] public section
 noncomputable section
 namespace JordanSums
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 def classValue (b : Bool) (k m a : ℕ) : ℝ :=
@@ -14,7 +14,7 @@ def classValue (b : Bool) (k m a : ℕ) : ℝ :=
 variable {m : ℕ}
 theorem class_conv (b : Bool) (k m a : ℕ) :
     Summable (fun n : ℕ => if n % m = a then (term b k n : ℝ) / n.factorial else 0) := by
-  refine (summable_sigma_factorial k).of_norm_bounded fun n => ?_
+  refine (FactorialTail.sigma_series k).of_norm_bounded fun n => ?_
   split
   · rw [Real.norm_of_nonneg (by positivity : 0 ≤ (term b k n : ℝ) / n.factorial)]
     exact div_le_div_of_nonneg_right (by exact_mod_cast term_bound b k n) (by positivity)

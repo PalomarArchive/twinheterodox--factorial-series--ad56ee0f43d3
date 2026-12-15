@@ -5,7 +5,7 @@ public import PrimeSigns.Orthogonal
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {r : ℕ} {ε : Fin r → ℕ → ℤ} {h : ℕ → ℤ}
@@ -65,7 +65,7 @@ theorem has_F {c : ℕ → ℤ} (hc : sublinear c) :
   have hs := summable (pert_quiet hc sublinear_zero)
   have ht : Summable (ft fun n => F c n) := by
     refine hs.congr fun n => ?_
-    by_cases hn : n = 0 <;> simp [geometricTerm,pert,ft,hn,F]
+    by_cases hn : n = 0 <;> simp [summand,pert,ft,hn,F]
   exact ht.hasSum
 
 theorem has_h (hh : sublinear h) :
@@ -73,7 +73,7 @@ theorem has_h (hh : sublinear h) :
   have hs := summable (pert_quiet sublinear_zero hh)
   have ht : Summable (ft fun n => h n) := by
     refine hs.congr fun n => ?_
-    by_cases hn : n = 0 <;> simp [geometricTerm,pert,ft,hn,F]
+    by_cases hn : n = 0 <;> simp [summand,pert,ft,hn,F]
   exact ht.hasSum
 
 theorem has_e : HasSum (ft fun n => n) (Real.exp 1) := by

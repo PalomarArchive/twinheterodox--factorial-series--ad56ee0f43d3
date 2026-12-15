@@ -41,7 +41,9 @@ sources:
   id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/PROOF.md
   type: paper
   relationship: background
-  note: Factorial tails and mean estimates used through the fixed-degree Lean library.
+  note: The factorial-tail argument and the use of progression means motivate the proof. The
+    fixed-degree library now proves the estimates and the isolated-shift criterion directly
+    from Mathlib.
 - title: Genuine extensions of the E252 argument
   authors:
   - Tokengrinder
@@ -85,14 +87,14 @@ automation:
     models:
     - GPT-6.2-Astra max
     tool_setup: Under human direction Codex developed the proof, drafted the manuscript and
-      wrote the checks. Two AI reviewers checked the argument. A separate audit checked the
+      wrote the checks. Two AI reviewers checked the argument. A separate AI audit checked the
       cancellation matrix and progression means. See https://hexagonmath.org/2612.00272v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Codex developed the proof locally in Lean with Mathlib, reusing the fixed-degree
-      project as a sibling Lake package. The proof exports are checked with Comparator, Con-Ron
-      and NanoDa.
+    tool_setup: Codex developed the mixed-degree proof in Lean with Mathlib and the sibling
+      fixed-degree library, then checked it with the new proofs of the shared estimates and
+      separation criterion. Comparator checked the exports with Lean, con-ron and nanoda.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers
     the subsequent Lean formalization.
@@ -102,7 +104,10 @@ fidelity:
     padding the high digits with zeros. The degree-zero case is the fixed-degree theorem. The
     common-modulus criterion allows repeated classes and zero coefficients. The rank computation
     for the example and other finite checks are separate. Placeholders occur only in the independent
-    Challenge.
+    Challenge. Corollary 6 assumes a i < d i. MixedFactorial.refinement tests literal equality
+    with a remainder. When a i ≥ d i, the selector is empty and contributes zero to both sides.
+    The proof averages over the first N! terms. Each fixed period then divides the averaging
+    length for all sufficiently large N. This subsequence suffices for the contradiction.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
@@ -150,10 +155,15 @@ acknowledgements: Prepared with Codex using Lean and Mathlib.
 related_formalizations:
 - id: https://github.com/twinheterodox/factorial-series/tree/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean
   relationship: builds-on
-  note: Local Lake dependency on the unchanged fixed-degree project. Uses the progression and
-    shift construction, the weighted block error, the scaled tail and the isolated shift criterion.
-    The new grid, common kernel and simultaneous cancellation are proved in MixedFactorial.
+  note: Earlier revision of the related project. The fixed-degree project provides the digit
+    grid, alignment, weighted tail estimates and progression averages. The current checkout
+    uses the replacement implementation.
 - id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
-  relationship: builds-on
-  note: Imported through the PeriodicFactorial library, which contains the three credited upstream
-    files ported to Lean modules.
+  relationship: other
+  note: Earlier versions used a port of three modules from this development. The current proof
+    uses new Lean implementations of the required results. The earlier source and mathematical
+    contribution are credited in the fixed-degree project.
+- id: https://github.com/twinheterodox/factorial-series/tree/9b2882c000f53189c523da45bb3d57ceac58f0d2/mixed-factorial-divisor-sums/lean
+  relationship: supersedes
+  note: Previous proof of the same statements. This revision replaces the dependency on three
+    ported modules and preserves the original Challenge and Comparator targets.

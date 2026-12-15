@@ -5,7 +5,7 @@ public import MixedFactorial.Weights
 @[expose] public section
 noncomputable section
 namespace MixedFactorial
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 theorem refinement (k l M : ℕ) (hm : 0 < M) (d a : Fin l → ℕ) (hd : ∀ i, d i ∣ M)

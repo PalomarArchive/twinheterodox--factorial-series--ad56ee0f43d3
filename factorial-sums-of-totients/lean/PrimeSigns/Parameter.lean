@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Vandermonde
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 theorem chi_growth (t : ℤ) :

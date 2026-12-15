@@ -5,7 +5,7 @@ public import MixedFactorial.Degrees
 @[expose] public section
 noncomputable section
 namespace MixedFactorial
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 theorem residue_polynomial (m : ℕ) (hm : 0 < m) (p : Fin m → Polynomial ℚ) (hp : p ≠ 0) :
@@ -48,7 +48,7 @@ theorem alternating (k : ℕ) (a b : ℕ → ℚ) (c : ℚ) :
     have ht := convergence h 2 (fun n => (-1 : ℚ)^n) (by decide) (by intro n; simp [pow_add])
     push_cast at ht
     refine HasSum.tsum_eq ?_
-    refine (((summable_sigma_factorial h).hasSum.mul_left (a h : ℝ)).add
+    refine (((FactorialTail.sigma_series h).hasSum.mul_left (a h : ℝ)).add
       (ht.hasSum.mul_left (b h : ℝ))).congr_fun fun n => ?_
     unfold w
     push_cast

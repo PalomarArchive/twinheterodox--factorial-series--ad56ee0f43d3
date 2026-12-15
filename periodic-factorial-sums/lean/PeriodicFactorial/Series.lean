@@ -7,7 +7,7 @@ public import PeriodicFactorial.Obstruction
 
 noncomputable section
 namespace PeriodicFactorial
-open Erdos252 Filter Finset Erdos252.Generalizations
+open DigitGrid FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {m : ℕ} {w : ℕ → ℚ}
@@ -39,18 +39,17 @@ theorem clear (k : ℕ) (hm : 0 < m) (hw : Function.Periodic w m) :
 theorem convergence (k m : ℕ) (w : ℕ → ℚ) (hm : 0 < m) (hw : Function.Periodic w m) :
     Summable (fun n : ℕ => (w n : ℝ) * ((σ k n : ℝ) / n.factorial)) := by
   obtain ⟨M, _, hb⟩ := bounded hm hw
-  refine ((summable_sigma_factorial k).mul_left M).of_norm_bounded fun n => ?_
+  refine ((sigma_series k).mul_left M).of_norm_bounded fun n => ?_
   rw [norm_mul, Real.norm_of_nonneg (by positivity : 0 ≤ (σ k n : ℝ) / n.factorial)]
   exact mul_le_mul_of_nonneg_right (hb n) (by positivity)
 
-theorem block_identity (k n : ℕ) {a : ℕ → ℤ} (hs : Summable (geometricTerm a 1))
+theorem block_identity (k n : ℕ) {a : ℕ → ℤ} (hs : Summable (summand a))
     {C : ℝ} {u : ℕ → ℝ}
     (he : ∀ j, (a (n+(j+1)) : ℝ) = C * u j * (σ k (n+(j+1)) : ℝ)) :
-    geometricTail a 1 n = C * weightedBlockTail k u n := by
-  rw [weightedBlockTail, ← tsum_mul_left, ← (hasSum_geometricBlock a one_ne_zero hs n).tsum_eq]
+    FactorialTail.remainder a n = C * series k u n := by
+  rw [series, ← tsum_mul_left, ← (tail_sum a hs n).tsum_eq]
   refine tsum_congr fun j => ?_
-  rw [he, blockTerm, show n + 1 + j = n + (j+1) by omega]
-  simp only [Int.cast_one, inv_one, one_pow, one_mul]
+  rw [he, row]
   ring
 
 theorem choose_shift (k : ℕ) (hm : 0 < m) (hw : Function.Periodic w m) (hn : w ≠ 0) :

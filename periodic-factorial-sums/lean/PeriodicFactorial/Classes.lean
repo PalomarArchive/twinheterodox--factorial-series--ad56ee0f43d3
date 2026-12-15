@@ -6,7 +6,7 @@ public import PeriodicFactorial.Irrationality
 
 noncomputable section
 namespace PeriodicFactorial
-open Erdos252 Filter Finset
+open DigitGrid FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {m : ℕ}
@@ -27,7 +27,7 @@ theorem tab_ne (hm : 0 < m) {a : Fin m → ℚ} (ha : a ≠ 0) : tab hm a ≠ 0 
 
 theorem class_convergence (k m a : ℕ) :
     Summable (fun n : ℕ => if n % m = a then (σ k n : ℝ) / n.factorial else 0) := by
-  refine (summable_sigma_factorial k).of_norm_bounded fun n => ?_
+  refine (sigma_series k).of_norm_bounded fun n => ?_
   split
   · rw [Real.norm_of_nonneg (by positivity : 0 ≤ (σ k n : ℝ) / n.factorial)]
   · rw [norm_zero]

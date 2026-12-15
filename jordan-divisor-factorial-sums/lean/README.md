@@ -32,7 +32,7 @@ A [simultaneous kernel](JordanSums/Kernel.lean) on a larger grid cancels all ear
 
 ## Verification
 
-Keep [PeriodicFactorial](../../periodic-factorial-sums/lean/README.md) and [PrimeSigns](../../factorial-sums-of-totients/lean/README.md) in the same checkout. This project extends the [mixed-degree argument](../../mixed-factorial-divisor-sums/lean/README.md). The [source record](formalization.yaml) lists the revisions used, including the [Erdos252 port](../../periodic-factorial-sums/lean/NOTICE).
+Keep [PeriodicFactorial](../../periodic-factorial-sums/lean/README.md) and [PrimeSigns](../../factorial-sums-of-totients/lean/README.md) in the same checkout. This project extends the [mixed-degree argument](../../mixed-factorial-divisor-sums/lean/README.md). The [signed averages](JordanSums/Mean.lean) use factorial-length intervals. The [source record](formalization.yaml) and [historical attribution](../../periodic-factorial-sums/lean/NOTICE) describe the earlier work.
 
 Run the following commands in this directory with Lean 4.36.0 and the committed Lake manifest.
 

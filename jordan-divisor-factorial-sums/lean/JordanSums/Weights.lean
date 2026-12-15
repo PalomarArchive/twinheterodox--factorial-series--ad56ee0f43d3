@@ -5,7 +5,7 @@ public import JordanSums.Zero
 @[expose] public section
 noncomputable section
 namespace JordanSums
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 theorem top (k m : ℕ) (w : Bool → ℕ → ℕ → ℚ) (b₀ : Bool) (hk : 0 < k) (hm : 0 < m)
@@ -20,18 +20,18 @@ theorem top (k m : ℕ) (w : Bool → ℕ → ℕ → ℚ) (b₀ : Bool) (hk : 0
     rw [norm_div, Real.norm_of_nonneg hM.le]
     exact (div_le_one hM).mpr (hb b h hh _)
   have hlast : u b₀ k k ≠ 0 := div_ne_zero (Rat.cast_ne_zero.mpr hr) hM.ne'
-  have hs : HasSum (geometricTerm a 1) ((D : ℝ) * ∑ b, ∑ h ∈ range (k+1), series b h (w b h)) := by
+  have hs : HasSum (FactorialTail.summand a) ((D : ℝ) * ∑ b, ∑ h ∈ range (k+1), series b h (w b h)) := by
     refine ((sum_formula hm hw).mul_left (D : ℝ)).congr_fun fun n => ?_
-    simp only [geometricTerm, he, Int.cast_one, one_pow, one_mul]
+    simp only [FactorialTail.summand, he]
     ring
   intro hrat
-  have hi := geometricTail_integral a 1 (by
+  have hi := FactorialTail.eventually_integer a (by
     rw [hs.tsum_eq]
     exact fun h => (Irrational.of_natCast_mul D h) hrat)
   refine obstruction (r := r) (b₀ := b₀) hk hm hu hlast (C := (D : ℝ)*M) (by positivity) ?_
   filter_upwards [hi] with n hnt
   intro hnr
-  have hid : geometricTail a 1 n = ((D : ℝ)*M) * blocks k u n := by
+  have hid : FactorialTail.remainder a n = ((D : ℝ)*M) * blocks k u n := by
     refine identity_blocks k n hs.summable hu fun j => ?_
     simp only [he,mul_sum]
     refine sum_congr rfl fun b _ => ?_

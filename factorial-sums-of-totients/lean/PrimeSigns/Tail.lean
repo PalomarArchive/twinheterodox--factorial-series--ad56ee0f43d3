@@ -1,12 +1,13 @@
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import PeriodicFactorial.ThirdParty.FactorialWeights
+public import DivisorDensity
+public import FactorialTail
 
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 def quiet (u : ℕ → ℤ) : Prop :=
@@ -16,11 +17,11 @@ theorem exp_summable : Summable (fun n : ℕ => 1 / (n.factorial : ℝ)) := by
   simpa only [one_pow] using Real.summable_pow_div_factorial 1
 
 theorem spaced (u : ℕ → ℤ) (n : ℕ) :
-    geometricTerm u 1 (n+2) = (u (n+2) : ℝ) / (n+2 : ℕ) / (n+1 : ℕ) / n.factorial := by
-  simp only [geometricTerm, Nat.factorial_succ, Nat.cast_mul, Int.cast_one, one_pow, one_mul,
+    summand u (n+2) = (u (n+2) : ℝ) / (n+2 : ℕ) / (n+1 : ℕ) / n.factorial := by
+  simp only [summand, Nat.factorial_succ, Nat.cast_mul,
     div_div, mul_assoc]
 
-theorem summable {u : ℕ → ℤ} (hu : quiet u) : Summable (geometricTerm u 1) := by
+theorem summable {u : ℕ → ℤ} (hu : quiet u) : Summable (summand u) := by
   apply (summable_nat_add_iff 2).mp
   refine exp_summable.of_norm_bounded_eventually ?_
   rw [Nat.cofinite_eq_atTop]
@@ -43,13 +44,12 @@ theorem remain (u : ℕ → ℤ) (n j : ℕ) :
   simp only [Nat.cast_mul, div_div, mul_assoc]
 
 theorem tail_bound {u : ℕ → ℤ} (hu : quiet u) :
-    Tendsto (fun n : ℕ => geometricTail u 1 n - (u (n+1) : ℝ) / (n+1 : ℕ)) atTop (𝓝 0) := by
+    Tendsto (fun n : ℕ => remainder u n - (u (n+1) : ℝ) / (n+1 : ℕ)) atTop (𝓝 0) := by
   refine Metric.tendsto_nhds.mpr fun ε hε => ?_
   have h := hu.norm.eventually (gt_mem_nhds (show ‖(0:ℝ)‖ < ε/4 by rw [norm_zero]; positivity))
   obtain ⟨N,hN⟩ := eventually_atTop.1 h
   filter_upwards [eventually_ge_atTop N, eventually_ge_atTop 1] with n hn hn'
-  have ht := hasSum_geometricBlock u one_ne_zero (summable hu) n
-  simp only [Int.cast_one, inv_one, one_pow, one_mul] at ht
+  have ht := tail_sum u (summable hu) n
   rw [dist_zero_right, ← ht.tsum_eq, ht.summable.tsum_eq_zero_add]
   simp only [zero_add, show (n+1).ascFactorial 1 = n+1 by simp [Nat.ascFactorial_succ], add_sub_cancel_left]
   have hg := (hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).mul_left (ε/4)

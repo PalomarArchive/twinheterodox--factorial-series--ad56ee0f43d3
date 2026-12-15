@@ -5,13 +5,13 @@ public import MixedFactorial.Limit
 @[expose] public section
 noncomputable section
 namespace MixedFactorial
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k m r : ℕ}
 
 def blocks (k : ℕ) (w : ℕ → ℕ → ℝ) (n : ℕ) : ℝ :=
-  ∑ h ∈ range (k+1), weightedBlockTail h (w h) n
+  ∑ h ∈ range (k+1), FactorialTail.series h (w h) n
 
 theorem obstruction (hk : 0 < k) (hm : 0 < m) {w : ℕ → ℕ → ℝ}
     (hb : ∀ h ≤ k, ∀ j, ‖w h j‖ ≤ 1) (hw : w k k ≠ 0) {C : ℝ} (hc : C ≠ 0)
@@ -21,7 +21,7 @@ theorem obstruction (hk : 0 < k) (hm : 0 < m) {w : ℕ → ℕ → ℝ}
   let v : Vertex k → ℝ := fun e => u e
   obtain ⟨Q,A,hQ,ha⟩ := progression (dim k) r hm
   let x (t : ℕ) := Q*t+A
-  let F (n : ℕ) := ∑ h ∈ range (k+1), weightedExpansion h (w h) n
+  let F (n : ℕ) := ∑ h ∈ range (k+1), FactorialTail.polynomialPart h (w h) n
   let E (n : ℕ) := blocks k w n - F n
   let U (t : ℕ) := mix m v (blocks k w) (x t)
   have hx : Tendsto x atTop atTop := grows A hQ
@@ -36,13 +36,13 @@ theorem obstruction (hk : 0 < k) (hm : 0 < m) {w : ℕ → ℕ → ℝ}
     apply error hQ ha
     simp only [E, blocks, F, ← sum_sub_distrib, mul_sum]
     simpa only [sum_const_zero] using tendsto_finsetSum (range (k+1)) fun h hh =>
-      tendsto_weightedBlock_error h (w h) (hb h (Nat.le_of_lt_succ (mem_range.mp hh)))
+      FactorialTail.weighted_estimate h (fun _ => w h) (fun _ => hb h (Nat.le_of_lt_succ (mem_range.mp hh)))
   have hU : Tendsto U atTop (𝓝 0) := by
     have h := ((shrinks m v (w k)).comp hx).add (unscale hx hE)
     rw [zero_add] at h
     exact h.congr' (hsplit.mono fun _ h => h.symm)
   have hCU : Tendsto (fun t => C * U t) atTop (𝓝 0) := by simpa using hU.const_mul C
-  have hz := eventually_zero_of_int hCU (integer hQ ha u hi)
+  have hz := FactorialTail.zero_of_discrete_limit hCU (integer hQ ha u hi)
   apply survives hk hm (u := v) (e := e) (Int.cast_ne_zero.mpr he) hw hQ A
   have h := (((scaled m v (w k)).comp hx).add hE).neg
   rw [zero_add, neg_zero] at h

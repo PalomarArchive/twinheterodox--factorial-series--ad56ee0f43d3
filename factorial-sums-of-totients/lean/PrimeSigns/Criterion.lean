@@ -5,7 +5,7 @@ public import PrimeSigns.Tail
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {u : ℕ → ℤ} {b : ℕ → ℝ}
@@ -14,16 +14,16 @@ def near (u : ℕ → ℤ) (b : ℕ → ℝ) : Prop :=
   Tendsto (fun n : ℕ => (u n : ℝ)/n - b n) atTop (𝓝 0)
 
 theorem tail_close (hu : quiet u) (hb : near u b) :
-    Tendsto (fun n : ℕ => geometricTail u 1 n - b (n+1)) atTop (𝓝 0) := by
+    Tendsto (fun n : ℕ => remainder u n - b (n+1)) atTop (𝓝 0) := by
   have H := (tail_bound hu).add (hb.comp (tendsto_add_atTop_nat 1))
   simpa only [Function.comp_apply, sub_add_sub_cancel, zero_add] using H
 
-theorem subsequence (hu : quiet u) (hb : near u b) (hr : ¬ Irrational (∑' n, geometricTerm u 1 n))
+theorem subsequence (hu : quiet u) (hb : near u b) (hr : ¬ Irrational (∑' n, summand u n))
     {g : ℕ → ℕ} (hg : Tendsto g atTop atTop) {x : ℝ} (hx : Tendsto (fun n => b (g n)) atTop (𝓝 x)) :
     ∃ z : ℤ, x = z := by
   have hpred : Tendsto (fun n => g n - 1) atTop atTop :=
     (tendsto_sub_atTop_nat 1).comp hg
-  have ht : Tendsto (fun n => geometricTail u 1 (g n - 1)) atTop (𝓝 x) := by
+  have ht : Tendsto (fun n => remainder u (g n - 1)) atTop (𝓝 x) := by
     have he := ((tail_close hu hb).comp hpred).add hx
     rw [zero_add] at he
     refine he.congr' ?_
@@ -32,30 +32,30 @@ theorem subsequence (hu : quiet u) (hb : near u b) (hr : ¬ Irrational (∑' n, 
   have hc := Int.isClosedEmbedding_coe_real.isClosed_range
   have hm : x ∈ Set.range (Int.cast : ℤ → ℝ) := by
     refine hc.mem_of_tendsto ht ?_
-    filter_upwards [hpred.eventually (geometricTail_integral u 1 hr)] with n hn
+    filter_upwards [hpred.eventually (eventually_integer u hr)] with n hn
     obtain ⟨z,hz⟩ := hn
     exact ⟨z,hz.symm⟩
   obtain ⟨z,hz⟩ := hm
   exact ⟨z,hz.symm⟩
 
 theorem recurrence (u : ℕ → ℤ) (n : ℕ) :
-    geometricTail u 1 (n+1) = (n+1 : ℕ) * geometricTail u 1 n - (u (n+1) : ℝ) := by
-  unfold geometricTail
+    remainder u (n+1) = (n+1 : ℕ) * remainder u n - (u (n+1) : ℝ) := by
+  unfold remainder
   rw [sum_range_succ, Nat.factorial_succ]
-  simp only [Int.cast_one, one_pow, one_mul, geometricTerm, Nat.factorial_succ, Nat.cast_mul]
+  simp only [summand, Nat.factorial_succ, Nat.cast_mul]
   have hp : ((n+1 : ℕ) : ℝ) ≠ 0 := by positivity
   field_simp
   ring
 
-theorem rational_of_int {n : ℕ} {z : ℤ} (hz : geometricTail u 1 n = z) :
-    ¬ Irrational (∑' j, geometricTerm u 1 j) := by
+theorem rational_of_int {n : ℕ} {z : ℤ} (hz : remainder u n = z) :
+    ¬ Irrational (∑' j, summand u j) := by
   intro hi
   apply hi.ne_rat (↑z / (n.factorial : ℚ) +
     ∑ j ∈ range (n+1), (u j : ℚ) / j.factorial)
-  simp only [geometricTail, Int.cast_one, one_pow, one_mul] at hz
+  simp only [remainder] at hz
   simp only [Rat.cast_add, Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast, Rat.cast_sum]
   rw [← hz, mul_div_cancel_left₀ _ (by positivity : (n.factorial : ℝ) ≠ 0)]
-  simp only [geometricTerm, Int.cast_one, one_pow, one_mul, sub_add_cancel]
+  simp only [summand,  sub_add_cancel]
 
 theorem stable_zero {x : ℕ → ℝ} (hx : Tendsto x atTop (𝓝 0))
     (he : ∀ᶠ n in atTop, x (n+1) = ((n+1 : ℕ) : ℝ) * x n) :
@@ -75,13 +75,13 @@ theorem stable_zero {x : ℕ → ℝ} (hx : Tendsto x atTop (𝓝 0))
   simpa using h
 
 theorem criterion (hu : quiet u) (hb : near u b) (hi : ∀ n, ∃ z : ℤ, b n = z) :
-    (¬ Irrational (∑' n, geometricTerm u 1 n)) ↔
+    (¬ Irrational (∑' n, summand u n)) ↔
     ∀ᶠ n in atTop, (u n : ℝ) = n * b n - b (n+1) := by
   constructor
   · intro hr
-    have hz : ∀ᶠ n in atTop, geometricTail u 1 n - b (n+1) = 0 := by
-      refine eventually_zero_of_int (tail_close hu hb) ?_
-      filter_upwards [geometricTail_integral u 1 hr] with n hn
+    have hz : ∀ᶠ n in atTop, remainder u n - b (n+1) = 0 := by
+      refine zero_of_discrete_limit (tail_close hu hb) ?_
+      filter_upwards [eventually_integer u hr] with n hn
       obtain ⟨z,hz⟩ := hn
       obtain ⟨a,ha⟩ := hi (n+1)
       exact ⟨z-a,by rw [hz,ha,Int.cast_sub]⟩

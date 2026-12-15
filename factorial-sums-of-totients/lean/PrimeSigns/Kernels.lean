@@ -1,11 +1,12 @@
 module
 
 public import PrimeSigns.Algebra
+public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 def slot (c : ℕ → ℤ) (n d : ℕ) : ℝ :=
@@ -24,14 +25,14 @@ def limited (c : ℕ → ℤ) := ∃ C : ℝ, ∀ n : ℕ, ‖(c n : ℝ)/n‖ �
 
 theorem growth_limit {c : ℕ → ℤ} (hc : limited c) : Tendsto (fun n : ℕ => B c n / n) atTop (𝓝 0) := by
   obtain ⟨C,hC⟩ := hc
-  have hl := (tendsto_phase_div_nat 0).const_mul C
+  have hl := divisor_density.const_mul C
   rw [mul_zero] at hl
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   refine squeeze_zero (fun _ => norm_nonneg _) (fun n => ?_) hl
   rw [norm_div, Real.norm_of_nonneg (by positivity : (0:ℝ) ≤ n), ← mul_div_assoc]
   refine div_le_div_of_nonneg_right ((norm_sum_le _ _).trans ?_) (by positivity)
   refine (sum_le_sum (fun d (_ : d ∈ n.divisors) => hC d)).trans ?_
-  simp [phase,ArithmeticFunction.sigma_apply,mul_comm]
+  simp [mul_comm]
 
 theorem slots {c : ℕ → ℤ} (hc : limited c) : Summable (Function.uncurry (slot c)) := by
   let g (n : ℕ) := |c n|
@@ -41,7 +42,7 @@ theorem slots {c : ℕ → ℤ} (hc : limited c) : Summable (Function.uncurry (s
   have hsg : Summable (ft fun n => F g n) := by
     have hl := summable (decay (close g sublinear_zero) (growth_limit hg))
     refine hl.congr fun n => ?_
-    by_cases hn : n = 0 <;> simp [geometricTerm,pert,ft,hn,F]
+    by_cases hn : n = 0 <;> simp [summand,pert,ft,hn,F]
   have hp : 0 ≤ Function.uncurry (slot g) := by
     rintro ⟨n,d⟩
     change 0 ≤ slot g n d

@@ -6,7 +6,7 @@ public import PrimeSigns.Kernels
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 theorem parameter_sum {r : ℕ} (t : Fin r → ℤ) (a : ℤ) (u : Fin r → ℤ) :

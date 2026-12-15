@@ -5,7 +5,7 @@ public import JordanSums.Degrees
 @[expose] public section
 noncomputable section
 namespace JordanSums
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 theorem exp_sum : HasSum (fun n : ℕ => 1 / (n.factorial : ℝ)) (Real.exp 1) := by

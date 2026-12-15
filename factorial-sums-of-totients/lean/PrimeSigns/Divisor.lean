@@ -5,7 +5,7 @@ public import PrimeSigns.Primes
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {c h : ℕ → ℤ}
@@ -19,7 +19,7 @@ theorem rational_iff (c h : ℕ → ℤ) (hc : sublinear c) (hh : sublinear h) :
       (∀ᶠ n in atTop, (h n : ℝ) = -B c (n+1)) := by
   rw [as_sum]
   have eq (hi : ∀ n, ∃ z : ℤ, B c n = z) :
-      (¬ Irrational (∑' n, geometricTerm (pert c h) 1 n)) ↔
+      (¬ Irrational (∑' n, summand (pert c h) n)) ↔
       (∀ᶠ n in atTop, (h n : ℝ) = -B c (n+1)) := by
     rw [criterion (pert_quiet hc hh) (close c hh) hi]
     constructor <;> intro H <;> filter_upwards [H, eventually_gt_atTop 0] with n hn hp
@@ -31,7 +31,7 @@ theorem rational_iff (c h : ℕ → ℤ) (hc : sublinear c) (hh : sublinear h) :
     have hi := integral_B hc hh hr
     have hd := integral_c hi
     refine ⟨?_,?_,(eq hi).mp hr⟩
-    · filter_upwards [eventually_zero_of_int hc (Eventually.of_forall hd), eventually_gt_atTop 0]
+    · filter_upwards [zero_of_discrete_limit hc (Eventually.of_forall hd), eventually_gt_atTop 0]
         with n hn hp
       exact Int.cast_eq_zero.mp ((div_eq_zero_iff.mp hn).resolve_right (Nat.cast_ne_zero.mpr hp.ne'))
     · intro d hp

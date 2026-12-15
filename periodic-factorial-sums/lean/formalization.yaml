@@ -2,8 +2,8 @@ version: v0.4
 project:
   name: Factorial divisor sums in residue classes
   description: For each nonnegative integer k and positive modulus m, the residue-class sums
-    of σₖ(n)/n! together with 1 are linearly independent over the rationals. Equivalently,
-    the factorial divisor series is irrational for every nonzero periodic rational weight.
+    of σₖ(n)/n! together with 1 are linearly independent over the rationals. Equivalently, the
+    factorial divisor series is irrational for every nonzero periodic rational weight.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -76,14 +76,16 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Under human direction Codex developed the proof and drafted the paper. Two
-      AI reviewers examined the draft. A separate audit checked the signed estimates, finite
-      differences and progression means. See https://hexagonmath.org/2612.00147v1#provenance
+    tool_setup: Under human direction Codex developed the proof and drafted the paper. Two AI
+      reviewers examined the draft. A separate audit checked the signed estimates, finite differences
+      and progression means. See https://hexagonmath.org/2612.00147v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Codex developed the periodic extension locally in Lean using Mathlib and the
-      pinned Erdos252 development. Comparator, Con-Ron and NanoDa checked the proof exports.
+    tool_setup: Codex implemented the periodic argument and replaced the earlier imported modules
+      with new Lean proofs using Mathlib. These cover the digit grid, finite differences, factorial
+      remainders, weighted estimates and separation of shifts. Comparator checked the exports
+      with Lean, con-ron and nanoda.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers
     the subsequent Lean formalization.
@@ -95,6 +97,8 @@ fidelity:
     and positivity. The signed error estimate is used in its vanishing scaled form. Rational
     linear independence is expressed by the vanishing of all coefficients, including the constant.
     The finite numerical checks are separate. Placeholders occur only in the independent Challenge.
+    The proof averages over the first N! terms. Each fixed period then divides the averaging
+    length for all sufficiently large N. This subsequence suffices for the contradiction.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
@@ -133,10 +137,11 @@ alignment:
 acknowledgements: Prepared with Codex using Lean and Mathlib.
 related_formalizations:
 - id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
-  relationship: builds-on
-  note: Ports Erdos252.Solution, Generalizations.WeightedTail and Generalizations.FactorialWeights
-    at this revision to the Lean 4.36 module system in PeriodicFactorial/ThirdParty. Their
-    upstream license and proof bodies are retained. Uses convergence, grid indices, finite
-    differences, the isolated-shift theorem, factorial integrality and the weighted remainder
-    estimate. The period-dependent grid, congruences and cancellation through the residue-class
-    theorem are proved here.
+  relationship: other
+  note: Earlier versions used a port of three modules from this development. The current proof
+    uses new Lean implementations of the required results. The earlier source and mathematical
+    contribution are credited in the fixed-degree project.
+- id: https://github.com/twinheterodox/factorial-series/tree/126449c700658756497d03b44ae22de0afdacf27/periodic-factorial-sums/lean
+  relationship: supersedes
+  note: Previous proof of the same statements. This revision replaces the dependency on three
+    ported modules and preserves the original Challenge and Comparator targets.

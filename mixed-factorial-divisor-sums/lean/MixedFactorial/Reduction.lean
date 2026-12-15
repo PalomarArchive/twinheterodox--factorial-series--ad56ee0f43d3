@@ -6,7 +6,7 @@ public import PeriodicFactorial.Obstruction
 @[expose] public section
 noncomputable section
 namespace MixedFactorial
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k m N r : ℕ} {u : Vertex k → ℝ}
@@ -19,10 +19,10 @@ def weight (m : ℕ) (u : Vertex k → ℝ) (w : ℕ → ℝ) (e : Vertex k) (j 
 
 def small (m : ℕ) (u : Vertex k → ℝ) (w : ℕ → ℝ) (N : ℕ) : ℝ :=
   ∑ e, ∑ j ∈ range (k+1),
-    weight m u w e j * (phase k (N + shift m (embed e) j) / (N + shift m (embed e) j : ℕ))
+    weight m u w e j * (FactorialTail.normalized k (N + shift m (embed e) j) / (N + shift m (embed e) j : ℕ))
 
 def leading (m : ℕ) (u : Vertex k → ℝ) (w : ℕ → ℝ) (N : ℕ) : ℝ :=
-  ∑ e, ∑ j ∈ range (k+1), weight m u w e j * phase k (N + shift m (embed e) j)
+  ∑ e, ∑ j ∈ range (k+1), weight m u w e j * FactorialTail.normalized k (N + shift m (embed e) j)
 
 def piece (m : ℕ) (u : Vertex k → ℝ) (h : ℕ) (w : ℕ → ℝ) (N j i : ℕ) (e : Vertex k) : ℝ :=
   u e * ratio m h i e * (w j * Nat.stirlingSecond i j * (σ h (N + shift m (embed e) j) : ℝ) /
@@ -52,9 +52,9 @@ theorem single (ha : Aligned (dim k) m r N) (w : ℕ → ℝ) (e : Vertex k)
 theorem expand (ha : Aligned (dim k) m r N)
     (he : ∀ e : Vertex k, offset m (embed e) ≤ N) (h : ℕ) (hh : h ≤ k)
     (w : ℕ → ℝ) :
-    mix m u (weightedExpansion h w) N =
+    mix m u (FactorialTail.polynomialPart h w) N =
       ∑ j ∈ range (h+1), ∑ i ∈ range (h+1), ∑ e, piece m u h w N j i e := by
-  simp only [mix, weightedExpansion, mul_sum]
+  simp only [mix, FactorialTail.polynomialPart, mul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun j hj => ?_
   rw [sum_comm]
@@ -63,13 +63,13 @@ theorem expand (ha : Aligned (dim k) m r N)
 
 theorem reduce (ha : Aligned (dim k) m r N)
     (he : ∀ e : Vertex k, offset m (embed e) ≤ N) (hu : Kills m u) (w : ℕ → ℕ → ℝ) :
-    mix m u (fun n => ∑ h ∈ range (k+1), weightedExpansion h (w h) n) N =
+    mix m u (fun n => ∑ h ∈ range (k+1), FactorialTail.polynomialPart h (w h) n) N =
       small m u (w k) N := by
-  have hin : mix m u (fun n => ∑ h ∈ range (k+1), weightedExpansion h (w h) n) N =
-      ∑ h ∈ range (k+1), mix m u (weightedExpansion h (w h)) N := by
+  have hin : mix m u (fun n => ∑ h ∈ range (k+1), FactorialTail.polynomialPart h (w h) n) N =
+      ∑ h ∈ range (k+1), mix m u (FactorialTail.polynomialPart h (w h)) N := by
     simp only [mix, mul_sum]; rw [sum_comm]
   rw [hin, sum_range_succ]
-  have hz : ∑ h ∈ range k, mix m u (weightedExpansion h (w h)) N = 0 := by
+  have hz : ∑ h ∈ range k, mix m u (FactorialTail.polynomialPart h (w h)) N = 0 := by
     refine sum_eq_zero fun h hh => ?_
     have ht := mem_range.mp hh
     rw [expand ha he _ ht.le]
@@ -80,7 +80,7 @@ theorem reduce (ha : Aligned (dim k) m r N)
   rw [sum_range_succ, sum_eq_zero (fun i hi => cancel hu le_rfl (mem_range.mp hi) (w k) N j),
     zero_add]
   refine sum_congr rfl fun e _ => ?_
-  unfold piece weight phase
+  unfold piece weight FactorialTail.normalized
   rw [pow_succ (↑(N + shift m (embed e) j) : ℝ)]
   simp only [div_eq_mul_inv, mul_inv_rev]
   ring

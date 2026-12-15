@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 @[expose] public section
 noncomputable section
 namespace MixedFactorial
-open Erdos252 PeriodicFactorial Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k : ℕ}

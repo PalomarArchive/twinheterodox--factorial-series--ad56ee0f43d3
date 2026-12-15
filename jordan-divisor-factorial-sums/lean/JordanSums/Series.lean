@@ -6,7 +6,7 @@ public import PeriodicFactorial.Classes
 @[expose] public section
 noncomputable section
 namespace JordanSums
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k m : ℕ} {w : Bool → ℕ → ℕ → ℚ}
@@ -41,7 +41,7 @@ def series (b : Bool) (h : ℕ) (v : ℕ → ℚ) : ℝ :=
 theorem summable_series (b : Bool) (h : ℕ) (v : ℕ → ℚ) (hm : 0 < m) (hv : Function.Periodic v m) :
     Summable (fun n : ℕ => (v n : ℝ) * ((term b h n : ℝ) / n.factorial)) := by
   obtain ⟨M, hp, hb⟩ := bounded hm hv
-  refine ((summable_sigma_factorial h).mul_left M).of_norm_bounded fun n => ?_
+  refine ((FactorialTail.sigma_series h).mul_left M).of_norm_bounded fun n => ?_
   rw [norm_mul, Real.norm_of_nonneg (by positivity : 0 ≤ (term b h n : ℝ) / n.factorial)]
   exact mul_le_mul (hb n) (div_le_div_of_nonneg_right (by exact_mod_cast term_bound b h n)
     (by positivity)) (by positivity) hp.le
@@ -54,17 +54,16 @@ theorem sum_formula (hm : 0 < m) (hw : ∀ b, ∀ h ≤ k, Function.Periodic (w 
   refine hs.congr_fun fun n => ?_
   simp only [sum_div,mul_div_assoc]
 
-theorem identity_blocks (k n : ℕ) {a : ℕ → ℤ} (hs : Summable (geometricTerm a 1))
+theorem identity_blocks (k n : ℕ) {a : ℕ → ℤ} (hs : Summable (FactorialTail.summand a))
     {C : ℝ} {u : Bool → ℕ → ℕ → ℝ} (hb : ∀ b, ∀ h ≤ k, ∀ j, ‖u b h j‖ ≤ 1)
     (he : ∀ j, (a (n+(j+1)) : ℝ) = C * ∑ b, ∑ h ∈ range (k+1), u b h j * (term b h (n+(j+1)) : ℝ)) :
-    geometricTail a 1 n = C * blocks k u n := by
+    FactorialTail.remainder a n = C * blocks k u n := by
   have ht := hasSum_sum (s := univ) fun b _ => hasSum_sum (s := range (k+1)) fun h hh =>
-    (summable_weightedBlock h n _ (adjust_bound b h n (u b h) (hb b h (Nat.le_of_lt_succ (mem_range.mp hh))))).hasSum
-  apply (hasSum_geometricBlock a one_ne_zero hs n).unique
+    (FactorialTail.row_summable h n _ (adjust_bound b h n (u b h) (hb b h (Nat.le_of_lt_succ (mem_range.mp hh))))).hasSum
+  apply (FactorialTail.tail_sum a hs n).unique
   refine (ht.mul_left C).congr_fun fun j => ?_
   rw [he]
-  simp only [blockTerm, show n + 1 + j = n + (j+1) by omega, Int.cast_one, inv_one, one_pow,
-    one_mul, mul_sum, sum_div]
+  simp only [FactorialTail.row, mul_sum, sum_div]
   refine sum_congr rfl fun b _ => sum_congr rfl fun h _ => ?_
   rw [← adjusted b h n j (u b h)]
   ring

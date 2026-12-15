@@ -5,7 +5,7 @@ public import JordanSums.Isolate
 @[expose] public section
 noncomputable section
 namespace JordanSums
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k m Q r A : ℕ}
@@ -14,7 +14,7 @@ theorem divided_phi (b : Bool) (k s : ℕ) :
     Tendsto (fun N : ℕ => phi b k (N+s) / (N+s : ℕ)) atTop (𝓝 0) := by
   refine squeeze_zero (fun _ => by unfold phi;positivity) ?_ (divided k s)
   intro N
-  unfold phi phase
+  unfold phi FactorialTail.normalized
   gcongr
   exact term_bound _ _ _
 

@@ -6,7 +6,7 @@ public import Mathlib.Data.Nat.Squarefree
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 def chi (ε : ℕ → ℤ) (d : ℕ) : ℤ :=

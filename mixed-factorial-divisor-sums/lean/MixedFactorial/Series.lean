@@ -6,7 +6,7 @@ public import PeriodicFactorial.Classes
 @[expose] public section
 noncomputable section
 namespace MixedFactorial
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k m : ℕ} {w : ℕ → ℕ → ℚ}
@@ -43,17 +43,16 @@ theorem sum_formula (hm : 0 < m) (hw : ∀ h ≤ k, Function.Periodic (w h) m) :
   rw [sum_div]
   exact sum_congr rfl fun _ _ => by ring
 
-theorem identity_blocks (k n : ℕ) {a : ℕ → ℤ} (hs : Summable (geometricTerm a 1))
+theorem identity_blocks (k n : ℕ) {a : ℕ → ℤ} (hs : Summable (FactorialTail.summand a))
     {C : ℝ} {u : ℕ → ℕ → ℝ} (hb : ∀ h ≤ k, ∀ j, ‖u h j‖ ≤ 1)
     (he : ∀ j, (a (n+(j+1)) : ℝ) = C * ∑ h ∈ range (k+1), u h j * (σ h (n+(j+1)) : ℝ)) :
-    geometricTail a 1 n = C * blocks k u n := by
+    FactorialTail.remainder a n = C * blocks k u n := by
   have ht := hasSum_sum (s := range (k+1)) fun h hh =>
-    (summable_weightedBlock h n (u h) (hb h (Nat.le_of_lt_succ (mem_range.mp hh)))).hasSum
-  apply (hasSum_geometricBlock a one_ne_zero hs n).unique
+    (FactorialTail.row_summable h n (u h) (hb h (Nat.le_of_lt_succ (mem_range.mp hh)))).hasSum
+  apply (FactorialTail.tail_sum a hs n).unique
   refine (ht.mul_left C).congr_fun fun j => ?_
   rw [he]
-  simp only [blockTerm, show n + 1 + j = n + (j+1) by omega, Int.cast_one, inv_one, one_pow,
-    one_mul, mul_sum, sum_div]
+  simp only [FactorialTail.row, mul_sum, sum_div]
   exact sum_congr rfl fun h _ => by ring
 
 end MixedFactorial

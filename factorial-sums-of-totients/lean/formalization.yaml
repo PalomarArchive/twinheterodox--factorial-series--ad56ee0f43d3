@@ -32,8 +32,9 @@ sources:
   id: https://github.com/tokengr1nder/Erdos252/blob/46b9fd26361faf669bcd7e4495e63678bfa6a735/PROOF.md
   type: paper
   relationship: background
-  note: The project uses the integer factorial tail and divisor bound from the port of Erdos252
-    supplied by PeriodicFactorial.
+  note: The factorial-tail criterion motivates the integrality step. The current implementation
+    clears denominators directly and bounds the divisor count by pairing large divisors with
+    small complementary factors.
 - title: On the irrationality of certain series
   authors:
   - P. Erdős
@@ -46,9 +47,9 @@ sources:
     signs negative, permits arbitrary sign assignments and gives an exact criterion for sublinear
     integer perturbations.
 status:
-  scope: Ten unconditional targets cover Theorem 1 with its adjoining criterion, the sigma
-    minus psi example, both parts of Theorem 3, Corollary 4 and the sharpness construction
-    for every positive M.
+  scope: Ten unconditional targets cover Theorem 1 with its adjoining criterion, the sigma minus
+    psi example, both parts of Theorem 3, Corollary 4 and the sharpness construction for every
+    positive M.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -67,18 +68,19 @@ automation:
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Codex developed the proof locally in Lean using Mathlib and selected factorial-tail
-      lemmas from a sibling project. The project is checked with Comparator, Con-Ron and NanoDa.
+    tool_setup: Codex developed the proof in Lean with Mathlib. The factorial tails and divisor-density
+      estimates now use two new modules in the fixed-degree package. Comparator checked the
+      exports with Lean, con-ron and nanoda.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers
     the subsequent Lean formalization.
 fidelity:
-  divergences: Prime assignments are integer sequences constrained at primes. Independence
-    quantifies over all finite lists with pairwise distinct restrictions to primes. Factorial
-    sums start with a zero term. Finite support is eventual vanishing. The argument recovers
-    divisor weights by strong induction and uses the tail recurrence in both directions. The
-    finite numerical examples and the historical discussion of algebraic coefficients are outside
-    the targets. Placeholders occur only in the independent Challenge.
+  divergences: Prime assignments are integer sequences constrained at primes. Independence quantifies
+    over all finite lists with pairwise distinct restrictions to primes. Factorial sums start
+    with a zero term. Finite support is eventual vanishing. The argument recovers divisor weights
+    by strong induction and uses the tail recurrence in both directions. The finite numerical
+    examples and the historical discussion of algebraic coefficients are outside the targets.
+    Placeholders occur only in the independent Challenge.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
@@ -130,10 +132,14 @@ acknowledgements: Prepared with Codex using Lean and Mathlib.
 related_formalizations:
 - id: https://github.com/twinheterodox/factorial-series/tree/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean
   relationship: builds-on
-  note: Unchanged sibling Lake package. PrimeSigns imports PeriodicFactorial.ThirdParty.FactorialWeights
-    for the normalized factorial tail, its eventual integrality and the bound on the divisor
-    count.
+  note: Earlier revision of the fixed-degree library. The current checkout imports FactorialTail
+    and DivisorDensity for eventual integrality and sublinear divisor counts.
 - id: https://github.com/tokengr1nder/Erdos252/tree/46b9fd26361faf669bcd7e4495e63678bfa6a735
-  relationship: builds-on
-  note: The three credited upstream files are provided by the PeriodicFactorial library. The
-    general tail approximation, prime-limit argument and sign recovery are developed here.
+  relationship: other
+  note: Earlier versions used a port of three modules from this development. The current proof
+    uses new Lean implementations of the required results. The earlier source and mathematical
+    contribution are credited in the fixed-degree project.
+- id: https://github.com/twinheterodox/factorial-series/tree/80e90d09223ecfe5d673fce1ad03dd032ff9a378/factorial-sums-of-totients/lean
+  relationship: supersedes
+  note: Previous proof of the same statements. This revision replaces the dependency on three
+    ported modules and preserves the original Challenge and Comparator targets.

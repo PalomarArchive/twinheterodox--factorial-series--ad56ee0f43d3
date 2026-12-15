@@ -6,7 +6,7 @@ public import PrimeSigns.Defs
 @[expose] public section
 noncomputable section
 namespace PrimeSigns
-open Erdos252 Erdos252.Generalizations Filter Finset
+open FactorialTail Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {c h : ℕ → ℤ}
@@ -26,14 +26,14 @@ theorem bounded (hc : sublinear c) : ∃ C : ℝ, ∀ n : ℕ, ‖(c n : ℝ)/n�
 
 theorem growth (hc : sublinear c) : Tendsto (fun n : ℕ => B c n / n) atTop (𝓝 0) := by
   obtain ⟨C,hC⟩ := bounded hc
-  have hl := (tendsto_phase_div_nat 0).const_mul C
+  have hl := divisor_density.const_mul C
   rw [mul_zero] at hl
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   refine squeeze_zero (fun _ => norm_nonneg _) (fun n => ?_) hl
   rw [norm_div, Real.norm_of_nonneg (by positivity : (0:ℝ) ≤ n), ← mul_div_assoc]
   refine div_le_div_of_nonneg_right ((norm_sum_le _ _).trans ?_) (by positivity)
   refine (sum_le_sum (fun d (_ : d ∈ n.divisors) => hC d)).trans ?_
-  simp [phase,ArithmeticFunction.sigma_apply,mul_comm]
+  simp [mul_comm]
 
 theorem close (c : ℕ → ℤ) (hh : sublinear h) : near (pert c h) (B c) := by
   refine hh.congr' ?_
@@ -62,8 +62,8 @@ theorem pert_quiet (hc : sublinear c) (hh : sublinear h) : quiet (pert c h) :=
   decay (close c hh) (growth hc)
 
 theorem as_sum (c h : ℕ → ℤ) : factorialSum (fun n => (F c n : ℝ) + h n) =
-    ∑' n, geometricTerm (pert c h) 1 n := by
+    ∑' n, summand (pert c h) n := by
   refine tsum_congr fun n => ?_
-  by_cases hn : n = 0 <;> simp [pert, hn, F, geometricTerm]
+  by_cases hn : n = 0 <;> simp [pert, hn, F, summand]
 
 end PrimeSigns

@@ -5,7 +5,7 @@ public import JordanSums.Limit
 @[expose] public section
 noncomputable section
 namespace JordanSums
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k m r : ℕ}
@@ -27,19 +27,18 @@ theorem adjust_bound (b : Bool) (h n : ℕ) (w : ℕ → ℝ) (hw : ∀ j, ‖w 
 
 theorem approx_limit (b : Bool) (h : ℕ) (w : ℕ → ℝ) (hw : ∀ j, ‖w j‖ ≤ 1) :
     Tendsto (fun n : ℕ => ((n : ℝ) + 1) *
-      (weightedBlockTail h (adjust b h w n) n - approx b h w n)) atTop (𝓝 0) := by
-  refine squeeze_zero_norm' ?_ (tendsto_tailErr_mul h)
-  filter_upwards [eventually_ge_atTop (h+1)] with n hn
-  have he : approx b h w n = weightedExpansion h (adjust b h w n) n := by
-    unfold approx weightedExpansion
+      (FactorialTail.series h (adjust b h w n) n - approx b h w n)) atTop (𝓝 0) := by
+  refine (FactorialTail.weighted_estimate h (adjust b h w)
+    (fun n => adjust_bound b h n w hw)).congr fun n => ?_
+  have he : approx b h w n = FactorialTail.polynomialPart h (adjust b h w n) n := by
+    unfold approx FactorialTail.polynomialPart
     refine sum_congr rfl fun j _ => sum_congr rfl fun i _ => ?_
     rw [mul_right_comm _ _ (σ h (n+(j+1)) : ℝ), adjusted]
     ring
-  rw [he,norm_mul,Real.norm_of_nonneg (by positivity : 0 ≤ (n : ℝ) + 1)]
-  exact mul_le_mul_of_nonneg_left (weightedBlock_error_bound h n _ (adjust_bound b h n w hw) hn) (by positivity)
+  rw [he]
 
 def blocks (k : ℕ) (w : Bool → ℕ → ℕ → ℝ) (n : ℕ) : ℝ :=
-  ∑ b, ∑ h ∈ range (k+1), weightedBlockTail h (adjust b h (w b h) n) n
+  ∑ b, ∑ h ∈ range (k+1), FactorialTail.series h (adjust b h (w b h) n) n
 
 theorem obstruction (hk : 0 < k) (hm : 0 < m) {w : Bool → ℕ → ℕ → ℝ} {b₀ : Bool}
     (hb : ∀ b, ∀ h ≤ k, ∀ j, ‖w b h j‖ ≤ 1) (hw : w b₀ k k ≠ 0) {C : ℝ} (hc : C ≠ 0)
@@ -78,7 +77,7 @@ theorem obstruction (hk : 0 < k) (hm : 0 < m) {w : Bool → ℕ → ℕ → ℝ}
     rw [zero_add] at h
     exact h.congr' (hsplit.mono fun _ h => h.symm)
   have hCU : Tendsto (fun t => C * U t) atTop (𝓝 0) := by simpa using hU.const_mul C
-  have hz := eventually_zero_of_int hCU (integer hQ ha u hi)
+  have hz := FactorialTail.zero_of_discrete_limit hCU (integer hQ ha u hi)
   apply survives hk hm (u := v) (e := e) (w := W) (b₀ := b₀) (Int.cast_ne_zero.mpr he) hw hQ A
   have h₁ : Tendsto (fun N : ℕ => (N:ℝ) * S N - ∑ b, leading b m v (W b) N) atTop (𝓝 0) := by
     simpa only [S,mul_sum,← sum_sub_distrib,sum_const_zero] using

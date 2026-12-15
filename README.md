@@ -1,6 +1,6 @@
 # Factorial series
 
-Project-owned material is available under the [Apache License, Version 2.0](LICENSE). Earlier license grants and third-party notices continue to apply.
+This revision, including the four Lean projects, is distributed under the [Apache License, Version 2.0](LICENSE). See the [historical attribution](periodic-factorial-sums/lean/NOTICE) for the earlier implementation. Earlier releases retain their original licensing terms.
 
 <a id="papers-on-factorial-series"></a>
 

@@ -27,7 +27,9 @@ For highest degree $k>0$ choose $L=(k+1)k^2+1$ possible values per coordinate. T
 
 ## Verification
 
-Keep both project directories in the same checkout. The [Lake configuration](lakefile.toml) imports the sibling library at its [verified revision](https://github.com/twinheterodox/factorial-series/tree/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean). Its [attribution record](../../periodic-factorial-sums/lean/NOTICE) covers the underlying Erdos252 files.
+Keep both project directories in the same checkout. The [Lake configuration](lakefile.toml) uses the [fixed-degree package](../../periodic-factorial-sums/lean/README.md) for the tail estimates and isolation of shifts. Its [notice](../../periodic-factorial-sums/lean/NOTICE) credits the previous implementation.
+
+Corollary 6 uses labels below their moduli. [The Lean criterion](MixedFactorial/Refinement.lean) compares each label directly with a remainder. An out-of-range label selects no terms and contributes zero on both sides. For example, label 2 modulo 2 gives an empty sum. Use label 0 for the even class.
 
 Run the following here with Lean 4.36.0 and the committed Lake manifest.
 

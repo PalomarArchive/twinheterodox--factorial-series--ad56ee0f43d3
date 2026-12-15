@@ -6,7 +6,7 @@ public import PeriodicFactorial.Obstruction
 @[expose] public section
 noncomputable section
 namespace JordanSums
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k m N r : ℕ} {u : Vertex k → ℝ}

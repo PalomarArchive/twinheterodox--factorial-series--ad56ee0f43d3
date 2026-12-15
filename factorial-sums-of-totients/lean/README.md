@@ -33,7 +33,7 @@ The [product expansion](PrimeSigns/Expansion.lean) leaves only squarefree diviso
 
 ## Verification
 
-Keep the [sibling library](../../periodic-factorial-sums/lean/README.md) in the same checkout. The [Lake configuration](lakefile.toml) uses its port of Erdos252 for the factorial tail and divisor count. See the [original attribution](../../periodic-factorial-sums/lean/NOTICE) and the [source record](formalization.yaml).
+Keep the [sibling library](../../periodic-factorial-sums/lean/README.md) in the same checkout. The proof uses [FactorialTail](../../periodic-factorial-sums/lean/FactorialTail.lean) for eventual integrality and [DivisorDensity](../../periodic-factorial-sums/lean/DivisorDensity.lean) to bound the divisor count. See the [historical attribution](../../periodic-factorial-sums/lean/NOTICE) and the [source record](formalization.yaml).
 
 Run these commands here with Lean 4.36.0 and the committed Lake manifest.
 

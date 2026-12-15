@@ -5,7 +5,7 @@ public import PeriodicFactorial.Grid
 @[expose] public section
 noncomputable section
 namespace MixedFactorial
-open Erdos252 PeriodicFactorial Filter Finset
+open DigitGrid PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 def width (k : ℕ) := (k+1) * (k*k) + 1
@@ -15,7 +15,7 @@ variable {k m : ℕ}
 
 theorem fits (k : ℕ) : k ≤ dim k := by unfold dim; omega
 
-def embed (e : Vertex k) : GridVertex (dim k) := fun a =>
+def embed (e : Vertex k) : Point (dim k) := fun a =>
   if h : a.val < k then
     ⟨(e ⟨a.val, h⟩).val, by
       have := (e ⟨a.val,h⟩).isLt
@@ -23,7 +23,7 @@ def embed (e : Vertex k) : GridVertex (dim k) := fun a =>
       unfold dim; omega⟩
   else 0
 
-def coded (e : Vertex k) : GridVertex (dim k) := fun a =>
+def coded (e : Vertex k) : Point (dim k) := fun a =>
   ⟨(k - a.val) * (embed e a).val, by
     by_cases h : a.val < k
     · have hv : (embed e a).val ≤ width k := by
@@ -41,9 +41,9 @@ theorem coded_inj : Function.Injective (@coded k) := by
   exact Fin.ext (Nat.eq_of_mul_eq_mul_left (Nat.sub_pos_of_lt j.isLt) h)
 
 theorem identity (e : Vertex k) :
-    gridIndex (dim k) (coded e) + gridWeightedIndex (dim k) (embed e) =
-    (k+1) * gridIndex (dim k) (embed e) := by
-  simp only [gridIndex, gridWeightedIndex, coded, ← sum_add_distrib, mul_sum]
+    encode (dim k) (coded e) + moment (dim k) (embed e) =
+    (k+1) * encode (dim k) (embed e) := by
+  simp only [encode, moment, coded, ← sum_add_distrib, mul_sum]
   refine sum_congr rfl fun a _ => ?_
   by_cases h : a.val < k
   · rw [← add_mul, ← add_mul, show k - a.val + (a.val + 1) = k+1 by omega, mul_assoc]
@@ -58,17 +58,17 @@ theorem isolated (hm : 0 < m) {e f : Vertex k} {j : ℕ} (hj : j ≤ k)
   have heq := (he.symm.trans (shift_mod m (embed f) k)).eq_of_lt_of_lt (by omega) (by omega)
   obtain rfl : j = k := by omega
   have aux (a : Vertex j) :
-      shift m (embed a) j = (j+1)*origin (dim j) m + step (dim j) m * gridIndex (dim j) (coded a) := by
+      shift m (embed a) j = (j+1)*origin (dim j) m + step (dim j) m * encode (dim j) (coded a) := by
     apply Nat.add_right_cancel (m := offset m (embed a))
     rw [shift_eq, slope, offset, Nat.add_assoc, ← Nat.mul_add, identity, Nat.mul_add, mul_left_comm]
   rw [aux, aux, Nat.add_left_cancel_iff] at h
-  exact ⟨coded_inj (gridIndex_injective _ (Nat.eq_of_mul_eq_mul_left (by omega) h)), rfl⟩
+  exact ⟨coded_inj (encode_inj _ (Nat.eq_of_mul_eq_mul_left (by omega) h)), rfl⟩
 
 theorem line {j : Fin k} {e f : Vertex k} (h : ∀ a, a ≠ j → e a = f a) (m : ℕ) :
     shift m (embed e) j.val = shift m (embed f) j.val := by
-  have hi : (j.val + 1) * gridIndex (dim k) (embed e) + gridWeightedIndex (dim k) (embed f) =
-      (j.val + 1) * gridIndex (dim k) (embed f) + gridWeightedIndex (dim k) (embed e) := by
-    simp only [gridIndex, gridWeightedIndex, mul_sum, ← sum_add_distrib]
+  have hi : (j.val + 1) * encode (dim k) (embed e) + moment (dim k) (embed f) =
+      (j.val + 1) * encode (dim k) (embed f) + moment (dim k) (embed e) := by
+    simp only [encode, moment, mul_sum, ← sum_add_distrib]
     refine sum_congr rfl fun a _ => ?_
     by_cases ha : a.val < k
     · by_cases he : (⟨a.val, ha⟩ : Fin k) = j

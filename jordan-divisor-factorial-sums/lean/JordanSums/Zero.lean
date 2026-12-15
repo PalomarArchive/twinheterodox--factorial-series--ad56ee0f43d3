@@ -5,7 +5,7 @@ public import JordanSums.Series
 @[expose] public section
 noncomputable section
 namespace JordanSums
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 theorem tau_grows {n m : ℕ} (hn : 0 < n) (hm : 0 < m) :

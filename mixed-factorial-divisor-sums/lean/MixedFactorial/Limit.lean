@@ -5,7 +5,7 @@ public import MixedFactorial.Reduction
 @[expose] public section
 noncomputable section
 namespace MixedFactorial
-open Erdos252 PeriodicFactorial Erdos252.Generalizations Filter Finset
+open PeriodicFactorial Filter Finset
 open scoped Topology ArithmeticFunction.sigma
 
 variable {k m Q r A : ℕ}
@@ -38,7 +38,7 @@ theorem survives (hk : 0 < k) (hm : 0 < m) {u : Vertex k → ℝ} {e : Vertex k}
     rw [weight, ratio, Nat.stirlingSecond_self]
     push_cast
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero he (by positivity)) hw) one_ne_zero
-  have h := isolated_shift_not_tendsto_zero hk
+  have h := FactorialTail.separation hk
     (fun i : Vertex k × Fin (k+1) => shift m (embed i.1) i.2)
     (fun i => weight m u w i.1 i.2) z Q A hQ (fun _ => shift_pos _ _ _) hu hf
   simpa only [leading, Fintype.sum_prod_type, ← Fin.sum_univ_eq_sum_range] using h

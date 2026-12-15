@@ -21,3 +21,36 @@ name = "PeriodicFactorialSolution"
 
 [[lean_lib]]
 name = "PeriodicFactorialChallenge"
+
+[[lean_lib]]
+name = "DigitGrid"
+
+[[lean_lib]]
+name = "DivisorDensity"
+
+[[lean_lib]]
+name = "Envelope"
+
+[[lean_lib]]
+name = "FactorialTail"
+
+[[lean_lib]]
+name = "Line"
+
+[[lean_lib]]
+name = "Means"
+
+[[lean_lib]]
+name = "PrimeStep"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Sigma"
+
+[[lean_lib]]
+name = "StirlingTail"
+
+[[lean_lib]]
+name = "Weighted"
